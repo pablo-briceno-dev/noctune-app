@@ -1,5 +1,5 @@
 name: noctune
-description: "A new Flutter project."
+description: "Music Player App"
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -10,14 +10,17 @@ dependencies:
   file_picker: ^13.4.1
   flutter:
     sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.5
   just_audio: ^0.10.6
   just_audio_background: ^0.0.1-beta.17
   permission_handler: ^12.0.3
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

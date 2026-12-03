@@ -2,13 +2,12 @@ import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
 class Track {
-  const Track(this.path, this.title);
   final String path;
   final String title;
+
+  const Track(this.path, this.title);
 }
 
-/// Envuelve just_audio. La UI solo habla con esta clase, así el motor
-/// se puede reemplazar o extender (escritorio) sin tocar las pantallas.
 class PlayerService {
   final AudioPlayer player = AudioPlayer();
 
