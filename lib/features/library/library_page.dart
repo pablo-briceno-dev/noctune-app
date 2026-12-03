@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:noctune/core/audio/player_providers.dart';
 import 'package:noctune/core/audio/player_service.dart';
+import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/theme/tokens.dart';
 import 'package:noctune/core/widgets/art_placeholder.dart';
 
@@ -15,7 +16,6 @@ class LibraryPage extends ConsumerStatefulWidget {
 }
 
 class _LibraryPageState extends ConsumerState<LibraryPage> {
-  static const _tabs = ['Canciones', 'Albumes', 'Artistas', 'Carpetas'];
   int _tab = 0;
 
   //? Temporal
@@ -39,13 +39,15 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final seq = ref.watch(sequenceStateProvider).value;
     final queue = seq?.sequence ?? const [];
     final primary = Theme.of(context).colorScheme.primary;
+    final l = context.l10n;
+    final tabs = [l.tabSongs, l.tabAlbums, l.tabArtists, l.tabFolders];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Biblioteca'),
+        title: Text(l.libraryTitle),
         actions: [
           IconButton(
-            tooltip: 'Añadir música',
+            tooltip: l.addMusic,
             onPressed: _pick,
             icon: const Icon(Icons.add),
           ),
@@ -58,10 +60,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: _tabs.length,
+              itemCount: tabs.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) => ChoiceChip(
-                label: Text(_tabs[i]),
+                label: Text(tabs[i]),
                 selected: _tab == i,
                 showCheckmark: false,
                 labelStyle: TextStyle(
@@ -79,8 +81,8 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                 ? Center(
                     child: Text(
                       _tab != 0
-                          ? 'Próximamente'
-                          : 'Toca + para añadir canciones',
+                          ? l.comingSoon
+                          : l.libraryEmpty,
                       style: TextStyle(color: context.tokens.muted),
                     ),
                   )

@@ -1,0 +1,380 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
+
+  /// No description provided for @navHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get navHome;
+
+  /// No description provided for @navLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'Biblioteca'**
+  String get navLibrary;
+
+  /// No description provided for @navPlaylists.
+  ///
+  /// In es, this message translates to:
+  /// **'Listas'**
+  String get navPlaylists;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar'**
+  String get navSearch;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu música'**
+  String get homeTitle;
+
+  /// No description provided for @homePlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí irán Continuar escuchando y los accesos rápidos'**
+  String get homePlaceholder;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get settingsTooltip;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Biblioteca'**
+  String get libraryTitle;
+
+  /// No description provided for @tabSongs.
+  ///
+  /// In es, this message translates to:
+  /// **'Canciones'**
+  String get tabSongs;
+
+  /// No description provided for @tabAlbums.
+  ///
+  /// In es, this message translates to:
+  /// **'Álbumes'**
+  String get tabAlbums;
+
+  /// No description provided for @tabArtists.
+  ///
+  /// In es, this message translates to:
+  /// **'Artistas'**
+  String get tabArtists;
+
+  /// No description provided for @tabFolders.
+  ///
+  /// In es, this message translates to:
+  /// **'Carpetas'**
+  String get tabFolders;
+
+  /// No description provided for @addMusic.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir música'**
+  String get addMusic;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca + para añadir canciones'**
+  String get libraryEmpty;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximamente'**
+  String get comingSoon;
+
+  /// No description provided for @playlistsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Listas'**
+  String get playlistsTitle;
+
+  /// No description provided for @playlistsPlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximamente: playlists y favoritos'**
+  String get playlistsPlaceholder;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar'**
+  String get searchTitle;
+
+  /// No description provided for @searchPlaceholder.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximamente: búsqueda en tu biblioteca'**
+  String get searchPlaceholder;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In es, this message translates to:
+  /// **'APARIENCIA'**
+  String get settingsAppearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get themeDark;
+
+  /// No description provided for @settingsAccent.
+  ///
+  /// In es, this message translates to:
+  /// **'COLOR DE ACENTO'**
+  String get settingsAccent;
+
+  /// No description provided for @accentColorLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Color de acento'**
+  String get accentColorLabel;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'IDIOMA'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get languageSystem;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @play.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// No description provided for @next.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get next;
+
+  /// No description provided for @previous.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior'**
+  String get previous;
+
+  /// No description provided for @shuffle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aleatorio'**
+  String get shuffle;
+
+  /// No description provided for @repeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir'**
+  String get repeat;
+
+  /// No description provided for @minimize.
+  ///
+  /// In es, this message translates to:
+  /// **'Minimizar'**
+  String get minimize;
+
+  /// No description provided for @nowPlayingLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'REPRODUCIENDO'**
+  String get nowPlayingLabel;
+
+  /// No description provided for @nothingPlaying.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada en reproducción'**
+  String get nothingPlaying;
+
+  /// No description provided for @playingNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproduciendo'**
+  String get playingNow;
+
+  /// No description provided for @songCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin canciones} =1{1 canción} other{{count} canciones}}'**
+  String songCount(int count);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

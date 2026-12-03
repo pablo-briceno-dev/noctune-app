@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:noctune/core/audio/player_providers.dart';
+import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/router/app_routes.dart';
 import 'package:noctune/core/theme/tokens.dart';
 import 'package:noctune/core/widgets/art_placeholder.dart';
@@ -15,9 +16,10 @@ class MiniPlayer extends ConsumerWidget {
     final seq = ref.watch(sequenceStateProvider).value;
     if (seq == null || seq.sequence.isEmpty) return const SizedBox.shrink();
 
+    final l = context.l10n;
     final p = ref.watch(playerServiceProvider).player;
     final tag = seq.currentSource?.tag;
-    final title = tag is MediaItem ? tag.title : 'Reproduciendo';
+    final title = tag is MediaItem ? tag.title : l.playingNow;
     final artist = tag is MediaItem ? (tag.artist ?? '') : '';
     final playing = ref.watch(playingProvider).value ?? false;
     final pos = ref.watch(positionProvider).value ?? Duration.zero;
@@ -67,12 +69,12 @@ class MiniPlayer extends ConsumerWidget {
                       ),
                     ),
                     IconButton(
-                      tooltip: playing ? 'Pausar' : 'Reproducir',
+                      tooltip: playing ? l.pause : l.play,
                       onPressed: playing ? p.pause : p.play,
                       icon: Icon(playing ? Icons.pause : Icons.play_arrow),
                     ),
                     IconButton(
-                      tooltip: 'Siguiente',
+                      tooltip: l.next,
                       onPressed: p.seekToNext,
                       icon: const Icon(Icons.skip_next),
                     ),

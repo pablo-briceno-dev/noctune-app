@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:noctune/core/l10n/l10n_x.dart';
+import 'package:noctune/core/l10n/locale_provider.dart';
 import 'package:noctune/core/theme/app_theme.dart';
 import 'package:noctune/core/theme/theme_providers.dart';
 import 'package:noctune/core/theme/tokens.dart';
@@ -9,8 +11,10 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final settings = ref.watch(themeSettingsProvider);
     final notifier = ref.read(themeSettingsProvider.notifier);
+    final locale = ref.watch(localeProvider);
     final scheme = Theme.of(context).colorScheme;
 
     Widget section(String t) => Padding(
@@ -27,35 +31,35 @@ class SettingsPage extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ajustes')),
+      appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
         children: [
-          section('APARIENCIA'),
+          section(l.settingsAppearance),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SegmentedButton<ThemeMode>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: ThemeMode.system,
-                  icon: Icon(Icons.brightness_auto),
-                  label: Text('Sistema'),
+                  icon: const Icon(Icons.brightness_auto),
+                  label: Text(l.themeSystem),
                 ),
                 ButtonSegment(
                   value: ThemeMode.light,
-                  icon: Icon(Icons.light_mode),
-                  label: Text('Claro'),
+                  icon: const Icon(Icons.light_mode),
+                  label: Text(l.themeLight),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
-                  icon: Icon(Icons.dark_mode),
-                  label: Text('Oscuro'),
+                  icon: const Icon(Icons.dark_mode),
+                  label: Text(l.themeDark),
                 ),
               ],
               selected: {settings.mode},
               onSelectionChanged: (s) => notifier.setMode(s.first),
             ),
           ),
-          section('COLOR DE ACENTO'),
+          section(l.settingsAccent),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Wrap(
@@ -66,7 +70,7 @@ class SettingsPage extends ConsumerWidget {
                   Semantics(
                     button: true,
                     selected: c.toARGB32() == settings.accent.toARGB32(),
-                    label: 'Color de acento',
+                    label: l.accentColorLabel,
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => notifier.setAccent(c),
@@ -90,6 +94,21 @@ class SettingsPage extends ConsumerWidget {
                     ),
                   ),
               ],
+            ),
+          ),
+          section(l.settingsLanguage),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: SegmentedButton<String>(
+              segments: [
+                ButtonSegment(value: 'system', label: Text(l.languageSystem)),
+                ButtonSegment(value: 'es', label: Text(l.languageSpanish)),
+                ButtonSegment(value: 'en', label: Text(l.languageEnglish)),
+              ],
+              selected: {locale?.languageCode ?? 'system'},
+              onSelectionChanged: (s) => ref
+                  .read(localeProvider.notifier)
+                  .set(s.first == 'system' ? null : Locale(s.first)),
             ),
           ),
         ],
