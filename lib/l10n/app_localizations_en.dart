@@ -50,7 +50,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addMusic => 'Add music';
 
   @override
-  String get libraryEmpty => 'Tap + to add songs';
+  String get libraryEmpty => 'Tap ↻ to scan your music';
 
   @override
   String get comingSoon => 'Coming soon';
@@ -141,4 +141,65 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get unknownArtist => 'Unknown artist';
+
+  @override
+  String get unknownAlbum => 'Unknown album';
+
+  @override
+  String get scanLibrary => 'Scan library';
+
+  @override
+  String get scanWalking => 'Looking for files…';
+
+  @override
+  String scanProgress(int done, int total) {
+    return 'Reading $done of $total';
+  }
+
+  @override
+  String get scanPermission => 'Noctune needs permission to read your music';
+
+  @override
+  String get scanFailed => 'Could not scan the library';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get openAppSettings => 'Open settings';
+
+  @override
+  String get playAll => 'Play all';
+
+  @override
+  String get settingsPlayback => 'PLAYBACK';
+
+  @override
+  String get visualizerTitle => 'Wave visualizer';
+
+  @override
+  String get visualizerSubtitle =>
+      'Shows waves that move with the music. Android requires the microphone permission to read Noctune\'s audio; it does not record your voice or send anything.';
+
+  @override
+  String get visualizerDenied =>
+      'The visualizer can\'t be enabled without that permission';
+
+  @override
+  String get settingsLibrary => 'LIBRARY';
+
+  @override
+  String get musicFolders => 'Music folders';
+
+  @override
+  String get addFolder => 'Add folder';
+
+  @override
+  String get removeFolder => 'Remove folder';
+
+  @override
+  String get rescan => 'Scan now';
 }

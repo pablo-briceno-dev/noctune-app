@@ -12,16 +12,24 @@ class HistoryDao extends DatabaseAccessor<AppDatabase> with _$HistoryDaoMixin {
   Future<void> record(int songId, {int listenedMs = 0}) =>
       into(playHistoriesTable).insert(
         PlayHistoriesTableCompanion.insert(
-            songId: songId, listenedMs: Value(listenedMs)),
+          songId: songId,
+          listenedMs: Value(listenedMs),
+        ),
       );
 
   Stream<List<Song>> watchRecent({int limit = 50}) {
-    final q = select(playHistoriesTable).join([
-      innerJoin(songsTable, songsTable.id.equalsExp(playHistoriesTable.songId)),
-    ])
-      ..orderBy([OrderingTerm.desc(playHistoriesTable.playedAt)])
-      ..limit(limit);
-    return q.watch().map((rows) => [for (final r in rows) r.readTable(songsTable)]);
+    final q =
+        select(playHistoriesTable).join([
+            innerJoin(
+              songsTable,
+              songsTable.id.equalsExp(playHistoriesTable.songId),
+            ),
+          ])
+          ..orderBy([OrderingTerm.desc(playHistoriesTable.playedAt)])
+          ..limit(limit);
+    return q.watch().map(
+      (rows) => [for (final r in rows) r.readTable(songsTable)],
+    );
   }
 
   Future<List<({int songId, int plays})>> topSongs({int limit = 20}) async {

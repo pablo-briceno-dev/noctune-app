@@ -6,27 +6,50 @@ import 'package:noctune/core/database/tables/songs_table.dart';
 part 'songs_dao.g.dart';
 
 class AlbumRow {
+  final String? title;
+  final String? artist;
+  final int songCount;
+  final int? year;
+  final String? artworkPath;
+
   const AlbumRow({
     required this.title,
     required this.artist,
     required this.songCount,
     required this.year,
+    required this.artworkPath,
   });
-  final String? title; // null = álbum desconocido
-  final String? artist;
+}
+
+class FolderRow {
+  final String path;
   final int songCount;
-  final int? year;
+
+  const FolderRow({required this.path, required this.songCount});
+}
+
+class SongFingerprint {
+  final int id;
+  final int size;
+  final int modifiedMs;
+
+  const SongFingerprint({
+    required this.id,
+    required this.size,
+    required this.modifiedMs,
+  });
 }
 
 class ArtistRow {
+  final String? name;
+  final int songCount;
+  final int albumCount;
+
   const ArtistRow({
     required this.name,
     required this.songCount,
     required this.albumCount,
   });
-  final String? name; // null = artista desconocido
-  final int songCount;
-  final int albumCount;
 }
 
 @DriftAccessor(tables: [SongsTable, ExcludedFoldersTable])
@@ -81,6 +104,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   Stream<List<AlbumRow>> watchAlbums() {
     final count = songsTable.id.count();
     final year = songsTable.year.max();
+    final art = songsTable.artworkPath.max();
     final q = selectOnly(songsTable)
       ..addColumns([songsTable.album, songsTable.albumArtist, count, year])
       ..groupBy([songsTable.album, songsTable.albumArtist])
@@ -93,6 +117,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
             artist: r.read(songsTable.albumArtist),
             songCount: r.read(count) ?? 0,
             year: r.read(year),
+            artworkPath: r.read(art),
           ),
       ],
     );
@@ -134,6 +159,42 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   /// Borra lo que ya no existe en disco tras un escaneo completo.
   Future<int> deleteNotIn(Set<String> existingPaths) =>
       (delete(songsTable)..where((s) => s.path.isNotIn(existingPaths))).go();
+
+  Future<Map<String, SongFingerprint>> fingerprints() async {
+    final rows =
+        await (selectOnly(songsTable)..addColumns([
+              songsTable.id,
+              songsTable.path,
+              songsTable.fileSize,
+              songsTable.fileModifiedMs,
+            ]))
+            .get();
+    return {
+      for (final r in rows)
+        r.read(songsTable.path)!: SongFingerprint(
+          id: r.read(songsTable.id)!,
+          size: r.read(songsTable.fileSize) ?? 0,
+          modifiedMs: r.read(songsTable.fileModifiedMs) ?? 0,
+        ),
+    };
+  }
+
+  Stream<List<FolderRow>> watchFolders() {
+    final count = songsTable.id.count();
+    final q = selectOnly(songsTable)
+      ..addColumns([songsTable.folderPath, count])
+      ..groupBy([songsTable.folderPath])
+      ..orderBy([OrderingTerm.asc(songsTable.folderPath)]);
+    return q.watch().map(
+      (rows) => [
+        for (final r in rows)
+          FolderRow(
+            path: r.read(songsTable.folderPath)!,
+            songCount: r.read(count) ?? 0,
+          ),
+      ],
+    );
+  }
 
   // Carpetas excluidas
   Stream<List<String>> watchExcluded() =>

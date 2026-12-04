@@ -1,25 +1,25 @@
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:noctune/core/database/app_database.dart';
 
-class Track {
-  final String path;
-  final String title;
-
-  const Track(this.path, this.title);
-}
-
+/// Envuelve just_audio. La UI nunca usa AudioPlayer directamente.
 class PlayerService {
   final AudioPlayer player = AudioPlayer();
 
-  Future<void> loadQueue(List<Track> tracks, {int startIndex = 0}) async {
+  Future<void> loadSongs(List<Song> songs, {int startIndex = 0}) async {
     final sources = [
-      for (final t in tracks)
+      for (final s in songs)
         AudioSource.uri(
-          Uri.file(t.path),
+          Uri.file(s.path),
           tag: MediaItem(
-            id: t.path,
-            title: t.title,
-            artist: 'Artista desconocido',
+            id: s.id.toString(),
+            title: s.title,
+            artist: s.artist,
+            album: s.album,
+            duration: s.durationMs > 0
+                ? Duration(milliseconds: s.durationMs)
+                : null,
+            artUri: s.artworkPath == null ? null : Uri.file(s.artworkPath!),
           ),
         ),
     ];

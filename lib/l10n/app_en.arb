@@ -13,7 +13,7 @@
   "tabArtists": "Artists",
   "tabFolders": "Folders",
   "addMusic": "Add music",
-  "libraryEmpty": "Tap + to add songs",
+  "libraryEmpty": "Tap ↻ to scan your music",
   "comingSoon": "Coming soon",
   "playlistsTitle": "Playlists",
   "playlistsPlaceholder": "Coming soon: playlists and favorites",
@@ -43,7 +43,38 @@
   "songCount": "{count, plural, =0{No songs} =1{1 song} other{{count} songs}}",
   "@songCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownArtist": "Unknown artist",
+  "unknownAlbum": "Unknown album",
+  "scanLibrary": "Scan library",
+  "scanWalking": "Looking for files…",
+  "scanProgress": "Reading {done} of {total}",
+  "scanPermission": "Noctune needs permission to read your music",
+  "scanFailed": "Could not scan the library",
+  "retry": "Retry",
+  "openAppSettings": "Open settings",
+  "playAll": "Play all",
+  "settingsPlayback": "PLAYBACK",
+  "visualizerTitle": "Wave visualizer",
+  "visualizerSubtitle": "Shows waves that move with the music. Android requires the microphone permission to read Noctune's audio; it does not record your voice or send anything.",
+  "visualizerDenied": "The visualizer can't be enabled without that permission",
+  "settingsLibrary": "LIBRARY",
+  "musicFolders": "Music folders",
+  "addFolder": "Add folder",
+  "removeFolder": "Remove folder",
+  "rescan": "Scan now",
+  "@scanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   }
 }

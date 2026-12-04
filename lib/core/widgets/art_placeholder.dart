@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:noctune/core/theme/tokens.dart';
 
-/// Carátula provisional: degradado del acento. Se reemplaca por la
-/// carátula real cuando exista el escáner de biblioteca
+/// Carátula provisional: degradado del acento. Se reemplaza por la
+/// carátula real cuando exista el escáner de biblioteca.
 class ArtPlaceholder extends StatelessWidget {
   final double? size;
   final double radius;
-
+  
   const ArtPlaceholder({super.key, this.size, this.radius = 16});
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-
     return Container(
       width: size,
       height: size,

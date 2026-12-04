@@ -13,7 +13,7 @@
   "tabArtists": "Artistas",
   "tabFolders": "Carpetas",
   "addMusic": "Añadir música",
-  "libraryEmpty": "Toca + para añadir canciones",
+  "libraryEmpty": "Toca ↻ para escanear tu música",
   "comingSoon": "Próximamente",
   "playlistsTitle": "Listas",
   "playlistsPlaceholder": "Próximamente: playlists y favoritos",
@@ -43,7 +43,38 @@
   "songCount": "{count, plural, =0{Sin canciones} =1{1 canción} other{{count} canciones}}",
   "@songCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownArtist": "Artista desconocido",
+  "unknownAlbum": "Álbum desconocido",
+  "scanLibrary": "Escanear biblioteca",
+  "scanWalking": "Buscando archivos…",
+  "scanProgress": "Leyendo {done} de {total}",
+  "scanPermission": "Noctune necesita permiso para leer tu música",
+  "scanFailed": "No se pudo escanear la biblioteca",
+  "retry": "Reintentar",
+  "openAppSettings": "Abrir ajustes",
+  "playAll": "Reproducir todo",
+  "settingsPlayback": "REPRODUCCIÓN",
+  "visualizerTitle": "Visualizador de ondas",
+  "visualizerSubtitle": "Muestra ondas que se mueven con la música. Android exige el permiso de micrófono para leer el audio de Noctune; no graba tu voz ni envía nada.",
+  "visualizerDenied": "Sin ese permiso no se puede activar el visualizador",
+  "settingsLibrary": "BIBLIOTECA",
+  "musicFolders": "Carpetas de música",
+  "addFolder": "Añadir carpeta",
+  "removeFolder": "Quitar carpeta",
+  "rescan": "Escanear ahora",
+  "@scanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   }
 }

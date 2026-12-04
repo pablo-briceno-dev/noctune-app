@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryEmpty.
   ///
   /// In es, this message translates to:
-  /// **'Toca + para añadir canciones'**
+  /// **'Toca ↻ para escanear tu música'**
   String get libraryEmpty;
 
   /// No description provided for @comingSoon.
@@ -343,6 +343,120 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =0{Sin canciones} =1{1 canción} other{{count} canciones}}'**
   String songCount(int count);
+
+  /// No description provided for @unknownArtist.
+  ///
+  /// In es, this message translates to:
+  /// **'Artista desconocido'**
+  String get unknownArtist;
+
+  /// No description provided for @unknownAlbum.
+  ///
+  /// In es, this message translates to:
+  /// **'Álbum desconocido'**
+  String get unknownAlbum;
+
+  /// No description provided for @scanLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear biblioteca'**
+  String get scanLibrary;
+
+  /// No description provided for @scanWalking.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando archivos…'**
+  String get scanWalking;
+
+  /// No description provided for @scanProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo {done} de {total}'**
+  String scanProgress(int done, int total);
+
+  /// No description provided for @scanPermission.
+  ///
+  /// In es, this message translates to:
+  /// **'Noctune necesita permiso para leer tu música'**
+  String get scanPermission;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo escanear la biblioteca'**
+  String get scanFailed;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// No description provided for @openAppSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir ajustes'**
+  String get openAppSettings;
+
+  /// No description provided for @playAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir todo'**
+  String get playAll;
+
+  /// No description provided for @settingsPlayback.
+  ///
+  /// In es, this message translates to:
+  /// **'REPRODUCCIÓN'**
+  String get settingsPlayback;
+
+  /// No description provided for @visualizerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Visualizador de ondas'**
+  String get visualizerTitle;
+
+  /// No description provided for @visualizerSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Muestra ondas que se mueven con la música. Android exige el permiso de micrófono para leer el audio de Noctune; no graba tu voz ni envía nada.'**
+  String get visualizerSubtitle;
+
+  /// No description provided for @visualizerDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ese permiso no se puede activar el visualizador'**
+  String get visualizerDenied;
+
+  /// No description provided for @settingsLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'BIBLIOTECA'**
+  String get settingsLibrary;
+
+  /// No description provided for @musicFolders.
+  ///
+  /// In es, this message translates to:
+  /// **'Carpetas de música'**
+  String get musicFolders;
+
+  /// No description provided for @addFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir carpeta'**
+  String get addFolder;
+
+  /// No description provided for @removeFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar carpeta'**
+  String get removeFolder;
+
+  /// No description provided for @rescan.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear ahora'**
+  String get rescan;
 }
 
 class _AppLocalizationsDelegate

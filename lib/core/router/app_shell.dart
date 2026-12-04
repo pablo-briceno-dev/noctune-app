@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:noctune/features/player/mini_player.dart';
+import 'package:noctune/features/player/presentation/mini_player.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AppShell extends ConsumerStatefulWidget {

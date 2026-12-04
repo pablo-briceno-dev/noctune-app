@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:noctune/core/router/app_routes.dart';
 import 'package:noctune/core/router/app_shell.dart';
-import 'package:noctune/features/home/home_page.dart';
-import 'package:noctune/features/library/library_page.dart';
-import 'package:noctune/features/player/now_playing_page.dart';
-import 'package:noctune/features/playlists/playlists_page.dart';
-import 'package:noctune/features/search/search_page.dart';
-import 'package:noctune/features/settings/settings_page.dart';
+import 'package:noctune/features/home/presentation/home_page.dart';
+import 'package:noctune/features/library/application/library_providers.dart';
+import 'package:noctune/features/library/presentation/library_page.dart';
+import 'package:noctune/features/library/presentation/song_list_page.dart';
+import 'package:noctune/features/player/presentation/now_playing_page.dart';
+import 'package:noctune/features/playlists/presentation/playlists_page.dart';
+import 'package:noctune/features/search/presentation/search_page.dart';
+import 'package:noctune/features/settings/presentation/settings_page.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
@@ -33,6 +35,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.library,
                 builder: (c, s) => const LibraryPage(),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.libraryDetail,
+                    builder: (context, state) =>
+                        SongListPage(args: state.extra! as SongListArgs),
+                  ),
+                ],
               ),
             ],
           ),

@@ -1,0 +1,195 @@
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:audio_metadata_reader/audio_metadata_reader.dart';
+import 'package:path/path.dart' as p;
+
+const audioExtensions = {
+  '.mp3',
+  '.m4a',
+  '.aac',
+  '.flac',
+  '.ogg',
+  '.oga',
+  '.opus',
+  '.wav',
+  '.aif',
+  '.aiff',
+  '.ape',
+  '.mka',
+};
+
+class FoundFile {
+  const FoundFile(this.path, this.size, this.modifiedMs);
+  final String path;
+  final int size;
+  final int modifiedMs;
+}
+
+class ScannedTrack {
+  const ScannedTrack({
+    required this.path,
+    required this.title,
+    required this.durationMs,
+    required this.folderPath,
+    required this.fileSize,
+    required this.fileModifiedMs,
+    this.artist,
+    this.album,
+    this.genre,
+    this.trackNumber,
+    this.year,
+    this.artworkPath,
+  });
+  final String path;
+  final String title;
+  final String? artist;
+  final String? album;
+  final String? genre;
+  final int? trackNumber;
+  final int? year;
+  final int durationMs;
+  final String folderPath;
+  final int fileSize;
+  final int fileModifiedMs;
+  final String? artworkPath;
+}
+
+/// Recorre las carpetas en un isolate para no bloquear la interfaz.
+Future<List<FoundFile>> walkRoots(List<String> roots, List<String> excluded) =>
+    Isolate.run(() => _walk(roots, excluded));
+
+/// Lee etiquetas y carátulas de un lote de archivos, también en un isolate.
+Future<List<ScannedTrack>> readBatchInIsolate(
+  List<FoundFile> files,
+  String coversDir,
+) => Isolate.run(() => _readBatch(files, coversDir));
+
+Future<List<FoundFile>> _walk(List<String> roots, List<String> excluded) async {
+  final found =
+      <String, FoundFile>{}; // evita duplicados si las raíces se solapan
+  final noMedia = <String>[];
+  bool isExcluded(String path) =>
+      excluded.any((e) => path == e || p.isWithin(e, path));
+
+  for (final root in roots) {
+    final dir = Directory(root);
+    if (!dir.existsSync()) continue;
+    final stream = dir
+        .list(recursive: true, followLinks: false)
+        .handleError((Object _) {});
+    await for (final e in stream) {
+      if (e is! File) continue;
+      final name = p.basename(e.path);
+      if (name == '.nomedia') {
+        noMedia.add(p.dirname(e.path));
+        continue;
+      }
+      if (!audioExtensions.contains(p.extension(name).toLowerCase())) continue;
+      if (_isHidden(e.path, root) || isExcluded(e.path)) continue;
+      try {
+        final st = e.statSync();
+        found[e.path] = FoundFile(
+          e.path,
+          st.size,
+          st.modified.millisecondsSinceEpoch,
+        );
+      } catch (_) {}
+    }
+  }
+  return [
+    for (final f in found.values)
+      if (!noMedia.any((d) => p.isWithin(d, f.path))) f,
+  ];
+}
+
+bool _isHidden(String path, String root) =>
+    p.split(p.relative(path, from: root)).any((s) => s.startsWith('.'));
+
+List<ScannedTrack> _readBatch(List<FoundFile> files, String coversDir) {
+  Directory(coversDir).createSync(recursive: true);
+  final out = <ScannedTrack>[];
+  for (final f in files) {
+    String? title, artist, album, genre, artwork;
+    int? trackNumber, year;
+    var durationMs = 0;
+    try {
+      final md = readMetadata(File(f.path), getImage: true);
+      title = _clean(md.title);
+      artist = _clean(md.artist);
+      album = _clean(md.album);
+      trackNumber = md.trackNumber;
+      year = md.year?.year;
+      durationMs = md.duration?.inMilliseconds ?? 0;
+      if (md.genres.isNotEmpty) genre = _clean(md.genres.first);
+      if (md.pictures.isNotEmpty) {
+        final pic = md.pictures.first;
+        final key = album == null ? f.path : '${artist ?? ''}|$album';
+        artwork = _saveCover(pic.bytes, pic.mimetype, key, coversDir);
+      }
+    } catch (_) {
+      // Formato sin etiquetas o archivo dañado: se usa el nombre del archivo.
+    }
+    artwork ??= _folderCover(p.dirname(f.path));
+    out.add(
+      ScannedTrack(
+        path: f.path,
+        title: title ?? p.basenameWithoutExtension(f.path),
+        artist: artist,
+        album: album,
+        genre: genre,
+        trackNumber: trackNumber,
+        year: year,
+        durationMs: durationMs,
+        folderPath: p.dirname(f.path),
+        fileSize: f.size,
+        fileModifiedMs: f.modifiedMs,
+        artworkPath: artwork,
+      ),
+    );
+  }
+  return out;
+}
+
+String? _clean(String? s) {
+  final t = s?.trim();
+  return (t == null || t.isEmpty) ? null : t;
+}
+
+/// Una carátula por álbum: el nombre sale de un hash estable de la clave.
+String? _saveCover(List<int> bytes, String mime, String key, String dir) {
+  if (bytes.isEmpty) return null;
+  final ext = mime.toLowerCase().contains('png') ? 'png' : 'jpg';
+  final file = File(p.join(dir, '${_hash(key)}.$ext'));
+  if (!file.existsSync()) file.writeAsBytesSync(bytes);
+  return file.path;
+}
+
+String? _folderCover(String folder) {
+  const names = [
+    'cover.jpg',
+    'folder.jpg',
+    'front.jpg',
+    'albumart.jpg',
+    'cover.png',
+    'folder.png',
+  ];
+  for (final n in names) {
+    final f = File(p.join(folder, n));
+    if (f.existsSync()) return f.path;
+  }
+  return null;
+}
+
+// Dos FNV-1a de 32 bits (64 bits en total) para evitar colisiones.
+String _hash(String s) {
+  var a = 0x811c9dc5;
+  var b = 0x050c5d1f;
+  for (final u in s.codeUnits) {
+    a = ((a ^ u) * 0x01000193) & 0xFFFFFFFF;
+    b = ((b ^ u) * 0x01000193) & 0xFFFFFFFF;
+    b = ((b << 5) ^ (b >> 3)) & 0xFFFFFFFF;
+  }
+  return a.toRadixString(16).padLeft(8, '0') +
+      b.toRadixString(16).padLeft(8, '0');
+}

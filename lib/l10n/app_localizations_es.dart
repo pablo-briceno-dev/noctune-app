@@ -50,7 +50,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addMusic => 'Añadir música';
 
   @override
-  String get libraryEmpty => 'Toca + para añadir canciones';
+  String get libraryEmpty => 'Toca ↻ para escanear tu música';
 
   @override
   String get comingSoon => 'Próximamente';
@@ -141,4 +141,65 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get unknownArtist => 'Artista desconocido';
+
+  @override
+  String get unknownAlbum => 'Álbum desconocido';
+
+  @override
+  String get scanLibrary => 'Escanear biblioteca';
+
+  @override
+  String get scanWalking => 'Buscando archivos…';
+
+  @override
+  String scanProgress(int done, int total) {
+    return 'Leyendo $done de $total';
+  }
+
+  @override
+  String get scanPermission => 'Noctune necesita permiso para leer tu música';
+
+  @override
+  String get scanFailed => 'No se pudo escanear la biblioteca';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get openAppSettings => 'Abrir ajustes';
+
+  @override
+  String get playAll => 'Reproducir todo';
+
+  @override
+  String get settingsPlayback => 'REPRODUCCIÓN';
+
+  @override
+  String get visualizerTitle => 'Visualizador de ondas';
+
+  @override
+  String get visualizerSubtitle =>
+      'Muestra ondas que se mueven con la música. Android exige el permiso de micrófono para leer el audio de Noctune; no graba tu voz ni envía nada.';
+
+  @override
+  String get visualizerDenied =>
+      'Sin ese permiso no se puede activar el visualizador';
+
+  @override
+  String get settingsLibrary => 'BIBLIOTECA';
+
+  @override
+  String get musicFolders => 'Carpetas de música';
+
+  @override
+  String get addFolder => 'Añadir carpeta';
+
+  @override
+  String get removeFolder => 'Quitar carpeta';
+
+  @override
+  String get rescan => 'Escanear ahora';
 }
