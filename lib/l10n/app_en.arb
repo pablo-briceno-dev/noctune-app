@@ -105,5 +105,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "folderNotReadable": "That folder can't be read. Pick one from internal storage or the SD card."
 }

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:noctune/core/audio/visualizer_provider.dart';
@@ -9,6 +8,7 @@ import 'package:noctune/core/l10n/locale_provider.dart';
 import 'package:noctune/core/theme/app_theme.dart';
 import 'package:noctune/core/theme/theme_providers.dart';
 import 'package:noctune/core/theme/tokens.dart';
+import 'package:noctune/core/utils/directory_picker.dart';
 import 'package:noctune/features/library/application/library_providers.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -153,9 +153,17 @@ class SettingsPage extends ConsumerWidget {
             leading: const Icon(Icons.create_new_folder_outlined),
             title: Text(l.addFolder),
             onTap: () async {
-              final dir = await FilePicker.getDirectoryPath();
-              if (dir != null) {
-                ref.read(musicFoldersProvider.notifier).add(dir);
+              try {
+                final dir = await pickMusicFolder();
+                if (dir != null) {
+                  ref.read(musicFoldersProvider.notifier).add(dir);
+                }
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(l.folderNotReadable)));
+                }
               }
             },
           ),

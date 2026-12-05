@@ -128,7 +128,7 @@ class _Empty extends StatelessWidget {
   final String text;
 
   const _Empty(this.text);
-  
+
   @override
   Widget build(BuildContext context) => Center(
     child: Text(text, style: TextStyle(color: context.tokens.muted)),

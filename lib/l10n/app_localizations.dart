@@ -589,6 +589,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Más opciones'**
   String get more;
+
+  /// No description provided for @folderNotReadable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD.'**
+  String get folderNotReadable;
 }
 
 class _AppLocalizationsDelegate

@@ -270,4 +270,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get more => 'More options';
+
+  @override
+  String get folderNotReadable =>
+      'That folder can\'t be read. Pick one from internal storage or the SD card.';
 }

@@ -106,7 +106,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
     final year = songsTable.year.max();
     final art = songsTable.artworkPath.max();
     final q = selectOnly(songsTable)
-      ..addColumns([songsTable.album, songsTable.albumArtist, count, year])
+      ..addColumns([songsTable.album, songsTable.albumArtist, count, year, art])
       ..groupBy([songsTable.album, songsTable.albumArtist])
       ..orderBy([OrderingTerm.asc(songsTable.album)]);
     return q.watch().map(

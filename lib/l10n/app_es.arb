@@ -105,5 +105,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "folderNotReadable": "No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD."
 }
