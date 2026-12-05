@@ -276,4 +276,82 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get folderNotReadable =>
       'No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD.';
+
+  @override
+  String get queueTitle => 'Cola';
+
+  @override
+  String get queueEmpty => 'La cola está vacía';
+
+  @override
+  String get removeFromQueue => 'Quitar de la cola';
+
+  @override
+  String get queueShuffleNote =>
+      'Con aleatorio activo se muestra el orden real y no se puede reordenar';
+
+  @override
+  String get playNext => 'Reproducir a continuación';
+
+  @override
+  String get addToQueue => 'Añadir a la cola';
+
+  @override
+  String get playNextSnack => 'Se reproducirá a continuación';
+
+  @override
+  String get addedToQueueSnack => 'Añadida a la cola';
+
+  @override
+  String get searchHint => 'Buscar canciones, álbumes o artistas';
+
+  @override
+  String get searchEmptyState => 'Escribe para buscar en tu biblioteca';
+
+  @override
+  String get noResults => 'Sin resultados';
+
+  @override
+  String get clear => 'Borrar';
+
+  @override
+  String get filterAll => 'Todo';
+
+  @override
+  String get equalizerTitle => 'Ecualizador';
+
+  @override
+  String get equalizerUnsupported =>
+      'El ecualizador solo está disponible en Android por ahora';
+
+  @override
+  String get equalizerNeedsAudio =>
+      'Reproduce una canción para configurar el ecualizador';
+
+  @override
+  String get eqFlat => 'Plano';
+
+  @override
+  String get eqBass => 'Graves';
+
+  @override
+  String get eqTreble => 'Agudos';
+
+  @override
+  String get eqVocal => 'Voz';
+
+  @override
+  String get eqRock => 'Rock';
+
+  @override
+  String get eqPop => 'Pop';
+
+  @override
+  String get eqJazz => 'Jazz';
+
+  @override
+  String get eqClassical => 'Clásica';
+
+  @override
+  String get eqCustom => 'Personalizado';
 }

@@ -6,10 +6,20 @@ import 'package:noctune/core/database/app_database.dart';
 
 /// Envuelve just_audio. La UI nunca usa AudioPlayer directamente.
 class PlayerService {
-  final AudioPlayer player = AudioPlayer();
+  /// Solo existe en Android
+  final AndroidEqualizer? equalizer;
+  late final AudioPlayer player;
+
+  PlayerService() : equalizer = Platform.isAndroid ? AndroidEqualizer() : null {
+    player = AudioPlayer(
+      audioPipeline: equalizer == null
+          ? null
+          : AudioPipeline(androidAudioEffects: [equalizer!]),
+    );
+  }
 
   /// Solo se pasa la carátula si el archivo se puede abrir; si no, el servicio
-  /// de audio de Android falla al decodificarla y la notificación se queda sin imagen
+  /// de audio de Android falla al decodificarla.
   Uri? _artUri(String? path, Map<String, bool> memo) {
     if (path == null) return null;
     final ok = memo.putIfAbsent(path, () {
@@ -25,7 +35,6 @@ class PlayerService {
 
   List<AudioSource> _sources(List<Song> songs) {
     final memo = <String, bool>{};
-
     return [
       for (final s in songs)
         AudioSource.uri(
@@ -49,7 +58,22 @@ class PlayerService {
     await player.play();
   }
 
-  /// Recupera la cola guardada sin empezar a sonar
+  /// Añade a la cola: justo después de la canción actual ([next]) o al final.
+  /// Con la cola vacía, empieza a reproducir.
+  Future<void> enqueue(List<Song> songs, {required bool next}) async {
+    if (player.audioSources.isEmpty) {
+      await loadSongs(songs);
+      return;
+    }
+    final sources = _sources(songs);
+    if (next) {
+      await player.insertAudioSources((player.currentIndex ?? -1) + 1, sources);
+    } else {
+      await player.addAudioSources(sources);
+    }
+  }
+
+  /// Recupera la cola guardada sin empezar a sonar.
   Future<void> restore(
     List<Song> songs, {
     required int index,

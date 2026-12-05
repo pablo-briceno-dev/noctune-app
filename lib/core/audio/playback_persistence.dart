@@ -73,6 +73,12 @@ class PlaybackPersistence {
       _recorded = false;
       _saveState();
     }
+    if (ids.isEmpty && _savedIds.isNotEmpty) {
+      // El usuario vació la cola: que no vuelva al reiniciar.
+      _savedIds = const [];
+      _debounce?.cancel();
+      _queue.saveQueue(const []).catchError((_) {});
+    }
     if (ids.isNotEmpty && !listEquals(ids, _savedIds)) {
       _savedIds = ids;
       _debounce?.cancel();
@@ -97,7 +103,7 @@ class PlaybackPersistence {
     } catch (_) {}
   }
 
-  /// Cuenta como escuchada tras 30seg (o la mitad si la canción es más corta)
+  /// Cuenta como escuchada tras 30 s (o la mitad si la canción es más corta).
   void _onPosition(Duration pos) {
     final songId = int.tryParse(_currentId ?? '');
     if (songId == null) return;
@@ -112,7 +118,7 @@ class PlaybackPersistence {
       _recorded = true;
       _history.record(songId, listenedMs: pos.inMilliseconds);
     } else if (_recorded && pos < const Duration(seconds: 2)) {
-      _recorded = false; // La canción volvió a empezar (repetición)
+      _recorded = false; // la canción volvió a empezar (repetición)
     }
   }
 

@@ -7,6 +7,7 @@ abstract class AppRoutes {
   static const String detail = 'detail';
   static const String playlist = 'playlist/:id';
 
+  static const String equalizer = '/equalizer';
   static const String playing = '/playing';
   static const String settings = '/settings';
 
@@ -15,4 +16,5 @@ abstract class AppRoutes {
   static String toListsDetail() => '$lists/$detail';
   static String toListsPlaylist(int id) =>
       '$lists/${playlist.replaceAll(':id', id.toString())}';
+  static String toSearchDetail() => '$search/$detail';
 }

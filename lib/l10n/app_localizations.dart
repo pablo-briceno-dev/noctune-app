@@ -595,6 +595,156 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD.'**
   String get folderNotReadable;
+
+  /// No description provided for @queueTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cola'**
+  String get queueTitle;
+
+  /// No description provided for @queueEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'La cola está vacía'**
+  String get queueEmpty;
+
+  /// No description provided for @removeFromQueue.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de la cola'**
+  String get removeFromQueue;
+
+  /// No description provided for @queueShuffleNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Con aleatorio activo se muestra el orden real y no se puede reordenar'**
+  String get queueShuffleNote;
+
+  /// No description provided for @playNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir a continuación'**
+  String get playNext;
+
+  /// No description provided for @addToQueue.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a la cola'**
+  String get addToQueue;
+
+  /// No description provided for @playNextSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Se reproducirá a continuación'**
+  String get playNextSnack;
+
+  /// No description provided for @addedToQueueSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadida a la cola'**
+  String get addedToQueueSnack;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar canciones, álbumes o artistas'**
+  String get searchHint;
+
+  /// No description provided for @searchEmptyState.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe para buscar en tu biblioteca'**
+  String get searchEmptyState;
+
+  /// No description provided for @noResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin resultados'**
+  String get noResults;
+
+  /// No description provided for @clear.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get clear;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get filterAll;
+
+  /// No description provided for @equalizerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ecualizador'**
+  String get equalizerTitle;
+
+  /// No description provided for @equalizerUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'El ecualizador solo está disponible en Android por ahora'**
+  String get equalizerUnsupported;
+
+  /// No description provided for @equalizerNeedsAudio.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproduce una canción para configurar el ecualizador'**
+  String get equalizerNeedsAudio;
+
+  /// No description provided for @eqFlat.
+  ///
+  /// In es, this message translates to:
+  /// **'Plano'**
+  String get eqFlat;
+
+  /// No description provided for @eqBass.
+  ///
+  /// In es, this message translates to:
+  /// **'Graves'**
+  String get eqBass;
+
+  /// No description provided for @eqTreble.
+  ///
+  /// In es, this message translates to:
+  /// **'Agudos'**
+  String get eqTreble;
+
+  /// No description provided for @eqVocal.
+  ///
+  /// In es, this message translates to:
+  /// **'Voz'**
+  String get eqVocal;
+
+  /// No description provided for @eqRock.
+  ///
+  /// In es, this message translates to:
+  /// **'Rock'**
+  String get eqRock;
+
+  /// No description provided for @eqPop.
+  ///
+  /// In es, this message translates to:
+  /// **'Pop'**
+  String get eqPop;
+
+  /// No description provided for @eqJazz.
+  ///
+  /// In es, this message translates to:
+  /// **'Jazz'**
+  String get eqJazz;
+
+  /// No description provided for @eqClassical.
+  ///
+  /// In es, this message translates to:
+  /// **'Clásica'**
+  String get eqClassical;
+
+  /// No description provided for @eqCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Personalizado'**
+  String get eqCustom;
 }
 
 class _AppLocalizationsDelegate

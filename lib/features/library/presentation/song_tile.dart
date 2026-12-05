@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:noctune/core/audio/player_providers.dart';
 import 'package:noctune/core/database/app_database.dart';
 import 'package:noctune/core/database/database_providers.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
@@ -21,7 +22,7 @@ class SongTile extends ConsumerWidget {
 
   /// Si se pasa, el menú ofrece "Quitar de esta lista".
   final VoidCallback? onRemove;
-  
+
   const SongTile({
     super.key,
     required this.song,
@@ -38,6 +39,10 @@ class SongTile extends ConsumerWidget {
     final isFav = ref.watch(
       favoriteIdsProvider.select((a) => a.value?.contains(song.id) ?? false),
     );
+
+    void say(String text) =>
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(text)));
 
     return ListTile(
       onTap: onTap,
@@ -75,6 +80,16 @@ class SongTile extends ConsumerWidget {
             tooltip: l.more,
             onSelected: (v) async {
               switch (v) {
+                case 'next':
+                  await ref.read(playerServiceProvider).enqueue([
+                    song,
+                  ], next: true);
+                  if (context.mounted) say(l.playNextSnack);
+                case 'queue':
+                  await ref.read(playerServiceProvider).enqueue([
+                    song,
+                  ], next: false);
+                  if (context.mounted) say(l.addedToQueueSnack);
                 case 'fav':
                   await ref.read(favoritesDaoProvider).toggle(song.id);
                 case 'playlist':
@@ -84,6 +99,8 @@ class SongTile extends ConsumerWidget {
               }
             },
             itemBuilder: (_) => [
+              PopupMenuItem(value: 'next', child: Text(l.playNext)),
+              PopupMenuItem(value: 'queue', child: Text(l.addToQueue)),
               PopupMenuItem(
                 value: 'fav',
                 child: Text(isFav ? l.removeFromFavorites : l.addToFavorites),

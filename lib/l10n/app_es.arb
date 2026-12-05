@@ -106,5 +106,30 @@
       }
     }
   },
-  "folderNotReadable": "No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD."
+  "folderNotReadable": "No se puede leer esa carpeta. Elige una del almacenamiento interno o de la tarjeta SD.",
+  "queueTitle": "Cola",
+  "queueEmpty": "La cola está vacía",
+  "removeFromQueue": "Quitar de la cola",
+  "queueShuffleNote": "Con aleatorio activo se muestra el orden real y no se puede reordenar",
+  "playNext": "Reproducir a continuación",
+  "addToQueue": "Añadir a la cola",
+  "playNextSnack": "Se reproducirá a continuación",
+  "addedToQueueSnack": "Añadida a la cola",
+  "searchHint": "Buscar canciones, álbumes o artistas",
+  "searchEmptyState": "Escribe para buscar en tu biblioteca",
+  "noResults": "Sin resultados",
+  "clear": "Borrar",
+  "filterAll": "Todo",
+  "equalizerTitle": "Ecualizador",
+  "equalizerUnsupported": "El ecualizador solo está disponible en Android por ahora",
+  "equalizerNeedsAudio": "Reproduce una canción para configurar el ecualizador",
+  "eqFlat": "Plano",
+  "eqBass": "Graves",
+  "eqTreble": "Agudos",
+  "eqVocal": "Voz",
+  "eqRock": "Rock",
+  "eqPop": "Pop",
+  "eqJazz": "Jazz",
+  "eqClassical": "Clásica",
+  "eqCustom": "Personalizado"
 }

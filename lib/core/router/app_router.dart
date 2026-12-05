@@ -7,6 +7,7 @@ import 'package:noctune/features/home/presentation/home_page.dart';
 import 'package:noctune/features/library/application/library_providers.dart';
 import 'package:noctune/features/library/presentation/library_page.dart';
 import 'package:noctune/features/library/presentation/song_list_page.dart';
+import 'package:noctune/features/player/presentation/equalizer_page.dart';
 import 'package:noctune/features/player/presentation/now_playing_page.dart';
 import 'package:noctune/features/playlists/presentation/playlist_detail_page.dart';
 import 'package:noctune/features/playlists/presentation/playlists_page.dart';
@@ -70,6 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.search,
                 builder: (c, s) => const SearchPage(),
+                routes: [_detail()],
               ),
             ],
           ),
@@ -96,6 +98,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             );
           },
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.equalizer,
+        parentNavigatorKey: _rootKey,
+        builder: (c, s) => const EqualizerPage(),
       ),
       GoRoute(
         path: AppRoutes.settings,

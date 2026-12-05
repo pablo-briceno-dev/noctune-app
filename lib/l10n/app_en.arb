@@ -106,5 +106,30 @@
       }
     }
   },
-  "folderNotReadable": "That folder can't be read. Pick one from internal storage or the SD card."
+  "folderNotReadable": "That folder can't be read. Pick one from internal storage or the SD card.",
+  "queueTitle": "Queue",
+  "queueEmpty": "The queue is empty",
+  "removeFromQueue": "Remove from queue",
+  "queueShuffleNote": "With shuffle on, the real play order is shown and can't be reordered",
+  "playNext": "Play next",
+  "addToQueue": "Add to queue",
+  "playNextSnack": "Will play next",
+  "addedToQueueSnack": "Added to the queue",
+  "searchHint": "Search songs, albums or artists",
+  "searchEmptyState": "Type to search your library",
+  "noResults": "No results",
+  "clear": "Clear",
+  "filterAll": "All",
+  "equalizerTitle": "Equalizer",
+  "equalizerUnsupported": "The equalizer is only available on Android for now",
+  "equalizerNeedsAudio": "Play a song to set up the equalizer",
+  "eqFlat": "Flat",
+  "eqBass": "Bass boost",
+  "eqTreble": "Treble",
+  "eqVocal": "Vocal",
+  "eqRock": "Rock",
+  "eqPop": "Pop",
+  "eqJazz": "Jazz",
+  "eqClassical": "Classical",
+  "eqCustom": "Custom"
 }

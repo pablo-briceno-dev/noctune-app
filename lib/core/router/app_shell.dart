@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:noctune/core/audio/equalizer_provider.dart';
 import 'package:noctune/core/audio/playback_persistence.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/features/library/application/library_providers.dart';
@@ -27,7 +30,8 @@ class _AppShellState extends ConsumerState<AppShell> {
     final persistence = ref.read(playbackPersistenceProvider);
     await persistence.restore();
     persistence.start();
-    Permission.notification.request();
+    unawaited(ref.read(equalizerProvider.notifier).init());
+    await Permission.notification.request();
     if (!mounted) return;
     await ref.read(scanControllerProvider.notifier).scan();
   }

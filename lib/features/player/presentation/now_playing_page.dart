@@ -9,8 +9,10 @@ import 'package:noctune/core/audio/player_providers.dart';
 import 'package:noctune/core/audio/visualizer_provider.dart';
 import 'package:noctune/core/database/database_providers.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
+import 'package:noctune/core/router/app_routes.dart';
 import 'package:noctune/core/theme/tokens.dart';
 import 'package:noctune/core/widgets/covert_art.dart';
+import 'package:noctune/features/player/presentation/queue_sheet.dart';
 import 'package:noctune/features/player/presentation/reactive_cover.dart';
 import 'package:noctune/features/playlists/application/playlists_providers.dart';
 
@@ -201,7 +203,32 @@ class NowPlayingPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    onPressed: () => showQueueSheet(context),
+                    icon: const Icon(Icons.queue_music),
+                    label: Text(l.queueTitle),
+                  ),
+                  if (Platform.isAndroid) ...[
+                    const SizedBox(width: 8),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: () => context.push(AppRoutes.equalizer),
+                      icon: const Icon(Icons.equalizer),
+                      label: Text(l.equalizerTitle),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 12),
             ],
           ),
         ),
