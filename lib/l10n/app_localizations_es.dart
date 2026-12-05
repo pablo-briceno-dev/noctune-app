@@ -202,4 +202,74 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rescan => 'Escanear ahora';
+
+  @override
+  String get favoritesTitle => 'Favoritos';
+
+  @override
+  String get historyTitle => 'Recientes';
+
+  @override
+  String get recentlyPlayed => 'Escuchadas recientemente';
+
+  @override
+  String get newPlaylist => 'Nueva lista';
+
+  @override
+  String get playlistName => 'Nombre de la lista';
+
+  @override
+  String get create => 'Crear';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get rename => 'Renombrar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get deletePlaylistTitle => '¿Eliminar esta lista?';
+
+  @override
+  String get deletePlaylistBody =>
+      'Las canciones no se borran de tu biblioteca.';
+
+  @override
+  String get addToPlaylist => 'Añadir a una lista';
+
+  @override
+  String get addToFavorites => 'Añadir a favoritos';
+
+  @override
+  String get removeFromFavorites => 'Quitar de favoritos';
+
+  @override
+  String get removeFromPlaylist => 'Quitar de esta lista';
+
+  @override
+  String addedToPlaylist(String name) {
+    return 'Añadida a «$name»';
+  }
+
+  @override
+  String get noPlaylists => 'Aún no tienes listas';
+
+  @override
+  String get emptyFavorites =>
+      'Toca el corazón en una canción para guardarla aquí';
+
+  @override
+  String get emptyHistory => 'Aquí aparecerán las canciones que escuches';
+
+  @override
+  String get emptyPlaylist => 'Esta lista está vacía';
+
+  @override
+  String get more => 'Más opciones';
 }

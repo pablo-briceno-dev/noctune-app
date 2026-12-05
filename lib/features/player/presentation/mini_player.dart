@@ -6,7 +6,7 @@ import 'package:noctune/core/audio/player_providers.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/router/app_routes.dart';
 import 'package:noctune/core/theme/tokens.dart';
-import 'package:noctune/core/widgets/art_placeholder.dart';
+import 'package:noctune/core/widgets/covert_art.dart';
 
 class MiniPlayer extends ConsumerWidget {
   const MiniPlayer({super.key});
@@ -16,18 +16,19 @@ class MiniPlayer extends ConsumerWidget {
     final seq = ref.watch(sequenceStateProvider).value;
     if (seq == null || seq.sequence.isEmpty) return const SizedBox.shrink();
 
+    final t = context.tokens;
     final l = context.l10n;
     final p = ref.watch(playerServiceProvider).player;
     final tag = seq.currentSource?.tag;
     final title = tag is MediaItem ? tag.title : l.playingNow;
     final artist = tag is MediaItem ? (tag.artist ?? '') : '';
+    final art = tag is MediaItem ? tag.artUri?.toFilePath() : null;
     final playing = ref.watch(playingProvider).value ?? false;
     final pos = ref.watch(positionProvider).value ?? Duration.zero;
     final dur = ref.watch(durationProvider).value ?? Duration.zero;
     final ratio = dur.inMilliseconds > 0
         ? (pos.inMilliseconds / dur.inMilliseconds).clamp(0.0, 1.0)
         : 0.0;
-    final t = context.tokens;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -44,7 +45,7 @@ class MiniPlayer extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
                 child: Row(
                   children: [
-                    const ArtPlaceholder(size: 44, radius: 12),
+                    CoverArt(path: art, size: 44, radius: 12),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

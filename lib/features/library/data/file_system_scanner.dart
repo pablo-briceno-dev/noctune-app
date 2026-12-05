@@ -9,8 +9,9 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 class FileSystemScanner implements LibraryScanner {
-  FileSystemScanner(this._songs);
   final SongsDao _songs;
+  
+  FileSystemScanner(this._songs);
 
   static const _batchSize = 40;
 
@@ -18,6 +19,7 @@ class FileSystemScanner implements LibraryScanner {
   Stream<ScanProgress> scan({
     required List<String> roots,
     required List<String> excluded,
+    bool full = false,
   }) async* {
     yield const ScanProgress(ScanPhase.walking);
     final found = await walkRoots(roots, excluded);
@@ -26,7 +28,7 @@ class FileSystemScanner implements LibraryScanner {
     // Escaneo incremental: solo se relee lo nuevo o modificado.
     final toRead = [
       for (final f in found)
-        if (_changed(known[f.path], f)) f,
+        if (full || _changed(known[f.path], f)) f,
     ];
 
     final support = await getApplicationSupportDirectory();

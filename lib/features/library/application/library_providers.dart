@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:noctune/core/database/app_database.dart';
 import 'package:noctune/core/database/daos/songs_dao.dart';
@@ -10,7 +11,7 @@ import 'package:noctune/features/library/data/media_permission.dart';
 import 'package:noctune/features/library/domain/library_scanner.dart';
 import 'package:path/path.dart' as p;
 
-// Carpetas de música ===================================
+// ---------- carpetas de música ----------
 List<String> defaultMusicFolders() {
   if (Platform.isAndroid) {
     return ['/storage/emulated/0/Music', '/storage/emulated/0/Download'];
@@ -45,20 +46,19 @@ final musicFoldersProvider =
       MusicFoldersNotifier.new,
     );
 
-// Escaneo ==============================
+// ---------- escaneo ----------
 final libraryScannerProvider = Provider<LibraryScanner>(
   (ref) => FileSystemScanner(ref.watch(songsDaoProvider)),
 );
 
 enum ScanError { permission, failed }
 
-class ScanState {
-  final bool scanning;
-  final bool walking;
-  final int done;
-  final int total;
-  final ScanError? error;
+/// Súbelo cuando cambie qué se guarda al escanear: fuerza un reescaneo
+/// completo una sola vez.
+const kScanVersion = 2;
+const _kScanVersion = 'scan_version';
 
+class ScanState {
   const ScanState({
     this.scanning = false,
     this.walking = false,
@@ -66,13 +66,18 @@ class ScanState {
     this.total = 0,
     this.error,
   });
+  final bool scanning;
+  final bool walking;
+  final int done;
+  final int total;
+  final ScanError? error;
 }
 
 class ScanController extends Notifier<ScanState> {
   @override
   ScanState build() => const ScanState();
 
-  Future<void> scan() async {
+  Future<void> scan({bool full = false}) async {
     if (state.scanning) return;
     state = const ScanState(scanning: true, walking: true);
     try {
@@ -80,13 +85,18 @@ class ScanController extends Notifier<ScanState> {
         state = const ScanState(error: ScanError.permission);
         return;
       }
+      final prefs = ref.read(sharedPrefsProvider);
+      final forceFull =
+          full || (prefs.getInt(_kScanVersion) ?? 0) < kScanVersion;
       final excluded = await ref.read(songsDaoProvider).watchExcluded().first;
+      debugPrint('[Noctune/roots] ${ref.read(musicFoldersProvider)}');
       await for (final prog
           in ref
               .read(libraryScannerProvider)
               .scan(
                 roots: ref.read(musicFoldersProvider),
                 excluded: excluded,
+                full: forceFull,
               )) {
         state = ScanState(
           scanning: prog.phase != ScanPhase.done,
@@ -95,6 +105,7 @@ class ScanController extends Notifier<ScanState> {
           total: prog.total,
         );
       }
+      await prefs.setInt(_kScanVersion, kScanVersion);
       state = const ScanState();
     } catch (_) {
       state = const ScanState(error: ScanError.failed);
@@ -120,7 +131,7 @@ final foldersProvider = StreamProvider<List<FolderRow>>(
   (ref) => ref.watch(songsDaoProvider).watchFolders(),
 );
 
-enum SongListKind { album, artist, folder }
+enum SongListKind { album, artist, folder, favorites, history }
 
 class SongListArgs {
   const SongListArgs(this.kind, this.key, this.title);
@@ -145,5 +156,8 @@ final songListProvider = StreamProvider.family<List<Song>, SongListArgs>((
     SongListKind.album => dao.watchByAlbum(args.key),
     SongListKind.artist => dao.watchByArtist(args.key),
     SongListKind.folder => dao.watchByFolder(args.key ?? ''),
+    SongListKind.favorites => ref.watch(favoritesDaoProvider).watchSongs(),
+    SongListKind.history =>
+      ref.watch(historyDaoProvider).watchRecent(limit: 100),
   };
 });

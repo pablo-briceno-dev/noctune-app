@@ -76,5 +76,34 @@
         "type": "int"
       }
     }
+  },
+  "favoritesTitle": "Favorites",
+  "historyTitle": "Recent",
+  "recentlyPlayed": "Recently played",
+  "newPlaylist": "New playlist",
+  "playlistName": "Playlist name",
+  "create": "Create",
+  "cancel": "Cancel",
+  "save": "Save",
+  "rename": "Rename",
+  "delete": "Delete",
+  "deletePlaylistTitle": "Delete this playlist?",
+  "deletePlaylistBody": "Songs stay in your library.",
+  "addToPlaylist": "Add to a playlist",
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites",
+  "removeFromPlaylist": "Remove from this playlist",
+  "addedToPlaylist": "Added to “{name}”",
+  "noPlaylists": "No playlists yet",
+  "emptyFavorites": "Tap the heart on a song to save it here",
+  "emptyHistory": "Songs you listen to will appear here",
+  "emptyPlaylist": "This playlist is empty",
+  "more": "More options",
+  "@addedToPlaylist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

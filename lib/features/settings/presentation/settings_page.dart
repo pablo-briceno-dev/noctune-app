@@ -1,10 +1,15 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:noctune/core/audio/visualizer_provider.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/l10n/locale_provider.dart';
 import 'package:noctune/core/theme/app_theme.dart';
 import 'package:noctune/core/theme/theme_providers.dart';
 import 'package:noctune/core/theme/tokens.dart';
+import 'package:noctune/features/library/application/library_providers.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -110,6 +115,54 @@ class SettingsPage extends ConsumerWidget {
                   .read(localeProvider.notifier)
                   .set(s.first == 'system' ? null : Locale(s.first)),
             ),
+          ),
+          if (Platform.isAndroid) ...[
+            section(l.settingsPlayback),
+            SwitchListTile(
+              title: Text(l.visualizerTitle),
+              subtitle: Text(l.visualizerSubtitle),
+              value: ref.watch(visualizerEnabledProvider),
+              onChanged: (v) async {
+                final ok = await ref
+                    .read(visualizerEnabledProvider.notifier)
+                    .set(v);
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(l.visualizerDenied)));
+                }
+              },
+            ),
+          ],
+          section(l.settingsLibrary),
+          for (final f in ref.watch(musicFoldersProvider))
+            ListTile(
+              title: Text(
+                f.toString(),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: IconButton(
+                tooltip: l.removeFolder,
+                icon: const Icon(Icons.close),
+                onPressed: () =>
+                    ref.read(musicFoldersProvider.notifier).remove(f),
+              ),
+            ),
+          ListTile(
+            leading: const Icon(Icons.create_new_folder_outlined),
+            title: Text(l.addFolder),
+            onTap: () async {
+              final dir = await FilePicker.getDirectoryPath();
+              if (dir != null) {
+                ref.read(musicFoldersProvider.notifier).add(dir.toString());
+              }
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.refresh),
+            title: Text(l.rescan),
+            onTap: () => ref.read(scanControllerProvider.notifier).scan(),
           ),
         ],
       ),

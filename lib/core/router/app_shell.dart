@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:noctune/core/audio/playback_persistence.dart';
+import 'package:noctune/core/l10n/l10n_x.dart';
+import 'package:noctune/features/library/application/library_providers.dart';
 import 'package:noctune/features/player/presentation/mini_player.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -17,12 +20,22 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void initState() {
     super.initState();
+    _startup();
+  }
+
+  Future<void> _startup() async {
+    final persistence = ref.read(playbackPersistenceProvider);
+    await persistence.restore();
+    persistence.start();
     Permission.notification.request();
+    if (!mounted) return;
+    await ref.read(scanControllerProvider.notifier).scan();
   }
 
   @override
   Widget build(BuildContext context) {
     final shell = widget.shell;
+    final l = context.l10n;
 
     return Scaffold(
       body: shell,
@@ -34,26 +47,26 @@ class _AppShellState extends ConsumerState<AppShell> {
             selectedIndex: shell.currentIndex,
             onDestinationSelected: (i) =>
                 shell.goBranch(i, initialLocation: i == shell.currentIndex),
-            destinations: const [
+            destinations: [
               NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
-                label: 'Inicio',
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home),
+                label: l.navHome,
               ),
               NavigationDestination(
-                icon: Icon(Icons.library_music_outlined),
-                selectedIcon: Icon(Icons.library_music),
-                label: 'Biblioteca',
+                icon: const Icon(Icons.library_music_outlined),
+                selectedIcon: const Icon(Icons.library_music),
+                label: l.navLibrary,
               ),
               NavigationDestination(
-                icon: Icon(Icons.queue_music_outlined),
-                selectedIcon: Icon(Icons.queue_music),
-                label: 'Listas',
+                icon: const Icon(Icons.queue_music_outlined),
+                selectedIcon: const Icon(Icons.queue_music),
+                label: l.navPlaylists,
               ),
               NavigationDestination(
-                icon: Icon(Icons.search),
-                selectedIcon: Icon(Icons.search),
-                label: 'Buscar',
+                icon: const Icon(Icons.search),
+                selectedIcon: const Icon(Icons.search),
+                label: l.navSearch,
               ),
             ],
           ),

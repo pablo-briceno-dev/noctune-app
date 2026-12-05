@@ -1,12 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:noctune/core/audio/player_providers.dart';
+import 'package:noctune/core/audio/visualizer_provider.dart';
+import 'package:noctune/core/database/database_providers.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/theme/tokens.dart';
-import 'package:noctune/core/widgets/art_placeholder.dart';
+import 'package:noctune/core/widgets/covert_art.dart';
+import 'package:noctune/features/player/presentation/reactive_cover.dart';
+import 'package:noctune/features/playlists/application/playlists_providers.dart';
 
 String _fmt(Duration d) =>
     '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
@@ -16,20 +22,42 @@ class NowPlayingPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final service = ref.watch(playerServiceProvider);
     final p = service.player;
-    final l = context.l10n;
     final tag = ref.watch(sequenceStateProvider).value?.currentSource?.tag;
     final title = tag is MediaItem ? tag.title : l.nothingPlaying;
-    final artist = tag is MediaItem ? (tag.artist ?? '') : '';
+    final artist = tag is MediaItem ? (tag.artist ?? l.unknownArtist) : '';
+    final art = tag is MediaItem ? tag.artUri?.toFilePath() : null;
+    final int? songId = tag is MediaItem ? int.tryParse(tag.id) : null;
+    final isFav =
+        songId != null &&
+        ref.watch(
+          favoriteIdsProvider.select((a) => a.value?.contains(songId) ?? false),
+        );
     final playing = ref.watch(playingProvider).value ?? false;
     final pos = ref.watch(positionProvider).value ?? Duration.zero;
     final dur = ref.watch(durationProvider).value ?? Duration.zero;
     final shuffle = ref.watch(shuffleProvider).value ?? false;
     final loop = ref.watch(loopModeProvider).value ?? LoopMode.off;
+    final reactive = Platform.isAndroid && ref.watch(visualizerEnabledProvider);
     final t = context.tokens;
     final primary = Theme.of(context).colorScheme.primary;
-    final max = dur.inMilliseconds.toDouble();
+    final maxMs = dur.inMilliseconds;
+
+    final cover = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: [
+          BoxShadow(
+            color: t.accent.withValues(alpha: 0.25),
+            blurRadius: 50,
+            offset: const Offset(0, 24),
+          ),
+        ],
+      ),
+      child: CoverArt(path: art, radius: 28),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -45,9 +73,14 @@ class NowPlayingPage extends ConsumerWidget {
                     onPressed: () => context.pop(),
                     icon: const Icon(Icons.keyboard_arrow_down, size: 32),
                   ),
-                  Text(l.nowPlayingLabel,
-                      style: TextStyle(
-                          fontSize: 11, letterSpacing: 1.2, color: t.muted)),
+                  Text(
+                    l.nowPlayingLabel,
+                    style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.2,
+                      color: t.muted,
+                    ),
+                  ),
                   const SizedBox(width: 48),
                 ],
               ),
@@ -55,43 +88,57 @@ class NowPlayingPage extends ConsumerWidget {
                 child: Center(
                   child: AspectRatio(
                     aspectRatio: 1,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
-                        boxShadow: [
-                          BoxShadow(
-                            color: t.accent.withValues(alpha: 0.25),
-                            blurRadius: 50,
-                            offset: const Offset(0, 24),
-                          ),
-                        ],
-                      ),
-                      child: const ArtPlaceholder(radius: 28),
-                    ),
+                    child: reactive
+                        ? ReactiveCover(radius: 28, child: cover)
+                        : cover,
                   ),
                 ),
               ),
               const SizedBox(height: 24),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.4)),
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(artist,
-                    style: TextStyle(fontSize: 16, color: t.muted)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.4,
+                          ),
+                        ),
+                        Text(
+                          artist,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 16, color: t.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: isFav ? l.removeFromFavorites : l.addToFavorites,
+                    onPressed: songId == null
+                        ? null
+                        : () => ref.read(favoritesDaoProvider).toggle(songId),
+                    icon: Icon(
+                      isFav ? Icons.favorite : Icons.favorite_border,
+                      color: isFav ? primary : t.muted,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Slider(
-                value: max > 0 ? pos.inMilliseconds.clamp(0, max.toInt()).toDouble() : 0,
-                max: max > 0 ? max : 1,
-                onChanged: max > 0
+                value: maxMs > 0
+                    ? pos.inMilliseconds.clamp(0, maxMs).toDouble()
+                    : 0,
+                max: maxMs > 0 ? maxMs.toDouble() : 1,
+                onChanged: maxMs > 0
                     ? (v) => p.seek(Duration(milliseconds: v.round()))
                     : null,
               ),
@@ -100,10 +147,14 @@ class NowPlayingPage extends ConsumerWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(_fmt(pos),
-                        style: TextStyle(fontSize: 12, color: t.muted)),
-                    Text(_fmt(dur),
-                        style: TextStyle(fontSize: 12, color: t.muted)),
+                    Text(
+                      _fmt(pos),
+                      style: TextStyle(fontSize: 12, color: t.muted),
+                    ),
+                    Text(
+                      _fmt(dur),
+                      style: TextStyle(fontSize: 12, color: t.muted),
+                    ),
                   ],
                 ),
               ),
@@ -114,7 +165,10 @@ class NowPlayingPage extends ConsumerWidget {
                   IconButton(
                     tooltip: l.shuffle,
                     onPressed: service.toggleShuffle,
-                    icon: Icon(Icons.shuffle, color: shuffle ? primary : t.muted),
+                    icon: Icon(
+                      Icons.shuffle,
+                      color: shuffle ? primary : t.muted,
+                    ),
                   ),
                   IconButton(
                     tooltip: l.previous,
@@ -125,7 +179,9 @@ class NowPlayingPage extends ConsumerWidget {
                   IconButton.filled(
                     tooltip: playing ? l.pause : l.play,
                     iconSize: 40,
-                    style: IconButton.styleFrom(minimumSize: const Size(72, 72)),
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(72, 72),
+                    ),
                     onPressed: playing ? p.pause : p.play,
                     icon: Icon(playing ? Icons.pause : Icons.play_arrow),
                   ),

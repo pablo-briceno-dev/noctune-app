@@ -2,6 +2,7 @@ package com.pablobricenodev.noctune
 
 import android.media.audiofx.Visualizer
 import android.os.Handler
+import android.util.Log
 import android.os.Looper
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -39,8 +40,8 @@ class MainActivity : AudioServiceActivity() {
         return try {
             val v = Visualizer(sessionId)
             val sizes = Visualizer.getCaptureSizeRange()
-            v.captureSize = 1024.coerceIn(sizes[0], sizes[1])
-            v.setDataCaptureListener(object : Visualizer.OnDataCaptureListener {
+            v.setCaptureSize(1024.coerceIn(sizes[0], sizes[1]))
+            val status = v.setDataCaptureListener(object : Visualizer.OnDataCaptureListener {
                 override fun onWaveFormDataCapture(vis: Visualizer?, waveform: ByteArray?, rate: Int) {}
                 override fun onFftDataCapture(vis: Visualizer?, fft: ByteArray?, rate: Int) {
                     if (fft == null) return
@@ -48,17 +49,19 @@ class MainActivity : AudioServiceActivity() {
                     mainHandler.post { sink?.success(bands) }
                 }
             }, Visualizer.getMaxCaptureRate(), false, true)
-            v.enabled = true
+            val enabled = v.setEnabled(true)
+            Log.d("Noctune", "Visualizer listo: session=$sessionId listener=$status enabled=$enabled")
             visualizer = v
-            true
+            status == Visualizer.SUCCESS && enabled == Visualizer.SUCCESS
         } catch (e: Exception) {
-            false // sin permiso de micrófono o sesión de audio no válida
+            Log.w("Noctune", "Visualizer no pudo iniciar (session=$sessionId)", e)
+            false
         }
     }
 
     private fun stopVisualizer() {
         try {
-            visualizer?.enabled = false
+            visualizer?.setEnabled(false)
             visualizer?.release()
         } catch (e: Exception) {}
         visualizer = null
@@ -92,4 +95,3 @@ class MainActivity : AudioServiceActivity() {
         super.onDestroy()
     }
 }
-

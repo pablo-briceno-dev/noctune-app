@@ -67,8 +67,8 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -457,6 +457,138 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Escanear ahora'**
   String get rescan;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Favoritos'**
+  String get favoritesTitle;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recientes'**
+  String get historyTitle;
+
+  /// No description provided for @recentlyPlayed.
+  ///
+  /// In es, this message translates to:
+  /// **'Escuchadas recientemente'**
+  String get recentlyPlayed;
+
+  /// No description provided for @newPlaylist.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva lista'**
+  String get newPlaylist;
+
+  /// No description provided for @playlistName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la lista'**
+  String get playlistName;
+
+  /// No description provided for @create.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear'**
+  String get create;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @rename.
+  ///
+  /// In es, this message translates to:
+  /// **'Renombrar'**
+  String get rename;
+
+  /// No description provided for @delete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
+
+  /// No description provided for @deletePlaylistTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar esta lista?'**
+  String get deletePlaylistTitle;
+
+  /// No description provided for @deletePlaylistBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las canciones no se borran de tu biblioteca.'**
+  String get deletePlaylistBody;
+
+  /// No description provided for @addToPlaylist.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a una lista'**
+  String get addToPlaylist;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a favoritos'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de favoritos'**
+  String get removeFromFavorites;
+
+  /// No description provided for @removeFromPlaylist.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de esta lista'**
+  String get removeFromPlaylist;
+
+  /// No description provided for @addedToPlaylist.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadida a «{name}»'**
+  String addedToPlaylist(String name);
+
+  /// No description provided for @noPlaylists.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes listas'**
+  String get noPlaylists;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el corazón en una canción para guardarla aquí'**
+  String get emptyFavorites;
+
+  /// No description provided for @emptyHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí aparecerán las canciones que escuches'**
+  String get emptyHistory;
+
+  /// No description provided for @emptyPlaylist.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta lista está vacía'**
+  String get emptyPlaylist;
+
+  /// No description provided for @more.
+  ///
+  /// In es, this message translates to:
+  /// **'Más opciones'**
+  String get more;
 }
 
 class _AppLocalizationsDelegate

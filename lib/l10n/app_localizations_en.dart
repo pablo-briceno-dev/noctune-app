@@ -202,4 +202,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rescan => 'Scan now';
+
+  @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get historyTitle => 'Recent';
+
+  @override
+  String get recentlyPlayed => 'Recently played';
+
+  @override
+  String get newPlaylist => 'New playlist';
+
+  @override
+  String get playlistName => 'Playlist name';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deletePlaylistTitle => 'Delete this playlist?';
+
+  @override
+  String get deletePlaylistBody => 'Songs stay in your library.';
+
+  @override
+  String get addToPlaylist => 'Add to a playlist';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from favorites';
+
+  @override
+  String get removeFromPlaylist => 'Remove from this playlist';
+
+  @override
+  String addedToPlaylist(String name) {
+    return 'Added to “$name”';
+  }
+
+  @override
+  String get noPlaylists => 'No playlists yet';
+
+  @override
+  String get emptyFavorites => 'Tap the heart on a song to save it here';
+
+  @override
+  String get emptyHistory => 'Songs you listen to will appear here';
+
+  @override
+  String get emptyPlaylist => 'This playlist is empty';
+
+  @override
+  String get more => 'More options';
 }

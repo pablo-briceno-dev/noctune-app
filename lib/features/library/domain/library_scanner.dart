@@ -15,5 +15,6 @@ abstract class LibraryScanner {
   Stream<ScanProgress> scan({
     required List<String> roots,
     required List<String> excluded,
+    bool full = false,
   });
 }

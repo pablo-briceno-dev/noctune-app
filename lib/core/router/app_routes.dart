@@ -4,10 +4,15 @@ abstract class AppRoutes {
   static const String lists = '/lists';
   static const String search = '/search';
 
-  static const String libraryDetail = 'detail';
+  static const String detail = 'detail';
+  static const String playlist = 'playlist/:id';
 
   static const String playing = '/playing';
   static const String settings = '/settings';
 
-  static String toLibraryDetail() => '$library/$libraryDetail';
+  static String toLibraryDetail() => '$library/$detail';
+  static String toHomeDetail() => '$home/$detail';
+  static String toListsDetail() => '$lists/$detail';
+  static String toListsPlaylist(int id) =>
+      '$lists/${playlist.replaceAll(':id', id.toString())}';
 }

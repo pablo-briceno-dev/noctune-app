@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
 
 /// Puente con android.media.audiofx.Visualizer (solo Android).
 class VisualizerService {
-  static const _method = MethodChannel('pablobricenodev.noctune/visualizer');
+  static const _method = MethodChannel('dev.pablobriceno.noctune/visualizer');
   static const _events = EventChannel(
-    'pablobricenodev.noctune/visualizer_levels',
+    'dev.pablobriceno.noctune/visualizer_levels',
   );
 
   static Future<bool> start(int sessionId) async {

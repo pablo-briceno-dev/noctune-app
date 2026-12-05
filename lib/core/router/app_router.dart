@@ -8,11 +8,19 @@ import 'package:noctune/features/library/application/library_providers.dart';
 import 'package:noctune/features/library/presentation/library_page.dart';
 import 'package:noctune/features/library/presentation/song_list_page.dart';
 import 'package:noctune/features/player/presentation/now_playing_page.dart';
+import 'package:noctune/features/playlists/presentation/playlist_detail_page.dart';
 import 'package:noctune/features/playlists/presentation/playlists_page.dart';
 import 'package:noctune/features/search/presentation/search_page.dart';
 import 'package:noctune/features/settings/presentation/settings_page.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Lista de canciones (álbum, artista, carpeta, favoritos, historial) dentro de
+/// la pestaña actual, para que el Mini Player y la barra sigan visibles.
+GoRoute _detail() => GoRoute(
+  path: AppRoutes.detail,
+  builder: (context, state) => SongListPage(args: state.extra! as SongListArgs),
+);
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -27,6 +35,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (c, s) => const HomePage(),
+                routes: [_detail()],
               ),
             ],
           ),
@@ -35,13 +44,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.library,
                 builder: (c, s) => const LibraryPage(),
-                routes: [
-                  GoRoute(
-                    path: AppRoutes.libraryDetail,
-                    builder: (context, state) =>
-                        SongListPage(args: state.extra! as SongListArgs),
-                  ),
-                ],
+                routes: [_detail()],
               ),
             ],
           ),
@@ -50,6 +53,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.lists,
                 builder: (c, s) => const PlaylistsPage(),
+                routes: [
+                  _detail(),
+                  GoRoute(
+                    path: AppRoutes.playlist,
+                    builder: (context, state) => PlaylistDetailPage(
+                      id: int.parse(state.pathParameters['id']!),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

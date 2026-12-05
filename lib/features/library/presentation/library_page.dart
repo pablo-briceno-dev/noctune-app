@@ -125,8 +125,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 }
 
 class _Empty extends StatelessWidget {
-  const _Empty(this.text);
   final String text;
+
+  const _Empty(this.text);
+  
   @override
   Widget build(BuildContext context) => Center(
     child: Text(text, style: TextStyle(color: context.tokens.muted)),
@@ -264,7 +266,7 @@ class _ArtistsTab extends ConsumerWidget {
                         style: TextStyle(color: t.muted),
                       ),
                       onTap: () => context.push(
-                        '/biblioteca/detalle',
+                        AppRoutes.toLibraryDetail(),
                         extra: SongListArgs(SongListKind.artist, a.name, name),
                       ),
                     );

@@ -130,7 +130,7 @@ List<ScannedTrack> _readBatch(List<FoundFile> files, String coversDir) {
     } catch (_) {
       // Formato sin etiquetas o archivo dañado: se usa el nombre del archivo.
     }
-    artwork ??= _folderCover(p.dirname(f.path));
+    artwork ??= _folderCover(p.dirname(f.path), coversDir);
     out.add(
       ScannedTrack(
         path: f.path,
@@ -165,7 +165,10 @@ String? _saveCover(List<int> bytes, String mime, String key, String dir) {
   return file.path;
 }
 
-String? _folderCover(String folder) {
+/// Busca cover.jpg y similares. Se COPIA a la carpeta de la app: así el
+/// servicio de notificaciones también puede leerla, y si Android no deja leer
+/// la imagen (permiso de imágenes), simplemente se omite.
+String? _folderCover(String folder, String coversDir) {
   const names = [
     'cover.jpg',
     'folder.jpg',
@@ -175,8 +178,16 @@ String? _folderCover(String folder) {
     'folder.png',
   ];
   for (final n in names) {
-    final f = File(p.join(folder, n));
-    if (f.existsSync()) return f.path;
+    try {
+      final f = File(p.join(folder, n));
+      if (!f.existsSync()) continue;
+      final bytes = f.readAsBytesSync(); // lanza si no hay permiso
+      if (bytes.isEmpty) continue;
+      final mime = n.endsWith('.png') ? 'image/png' : 'image/jpeg';
+      return _saveCover(bytes, mime, 'folder|$folder', coversDir);
+    } catch (_) {
+      continue;
+    }
   }
   return null;
 }
