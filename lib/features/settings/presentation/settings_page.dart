@@ -155,7 +155,7 @@ class SettingsPage extends ConsumerWidget {
             onTap: () async {
               final dir = await FilePicker.getDirectoryPath();
               if (dir != null) {
-                ref.read(musicFoldersProvider.notifier).add(dir.toString());
+                ref.read(musicFoldersProvider.notifier).add(dir);
               }
             },
           ),

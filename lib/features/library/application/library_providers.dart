@@ -14,7 +14,12 @@ import 'package:path/path.dart' as p;
 // ---------- carpetas de música ----------
 List<String> defaultMusicFolders() {
   if (Platform.isAndroid) {
-    return ['/storage/emulated/0/Music', '/storage/emulated/0/Download'];
+    return [
+      '/storage/emulated/0/Music',
+      '/storage/emulated/0/Download',
+      '/storage/',
+      '/storage/emulated/',
+    ];
   }
   final home =
       Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'];
