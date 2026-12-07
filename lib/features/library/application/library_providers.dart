@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:noctune/core/database/app_database.dart';
 import 'package:noctune/core/database/daos/songs_dao.dart';
@@ -8,6 +7,7 @@ import 'package:noctune/core/database/database_providers.dart';
 import 'package:noctune/core/theme/theme_providers.dart';
 import 'package:noctune/features/library/data/file_system_scanner.dart';
 import 'package:noctune/features/library/data/media_permission.dart';
+import 'package:noctune/features/library/data/scan_roots.dart';
 import 'package:noctune/features/library/domain/library_scanner.dart';
 import 'package:path/path.dart' as p;
 
@@ -46,6 +46,70 @@ final musicFoldersProvider =
       MusicFoldersNotifier.new,
     );
 
+// ---------- ajustes de escaneo ----------
+class ScanSettings {
+  final bool scanAll;
+  final int minDurationSec;
+  final bool ignoreAppFolders;
+
+  const ScanSettings({
+    this.scanAll = true,
+    this.minDurationSec = 40,
+    this.ignoreAppFolders = true,
+  });
+
+  ScanSettings copyWith({
+    bool? scanAll,
+    int? minDurationSec,
+    bool? ignoreAppFolders,
+  }) => ScanSettings(
+    scanAll: scanAll ?? this.scanAll,
+    minDurationSec: minDurationSec ?? this.minDurationSec,
+    ignoreAppFolders: ignoreAppFolders ?? this.ignoreAppFolders,
+  );
+}
+
+class ScanSettingsNotifier extends Notifier<ScanSettings> {
+  static const _kAll = 'scan_all';
+  static const _kMin = 'scan_min_duration_sec';
+  static const _kApps = 'scan_ignore_app_folders';
+
+  @override
+  ScanSettings build() {
+    final prefs = ref.watch(sharedPrefsProvider);
+    return ScanSettings(
+      scanAll: prefs.getBool(_kAll) ?? true,
+      minDurationSec: prefs.getInt(_kMin) ?? 40,
+      ignoreAppFolders: prefs.getBool(_kApps) ?? true,
+    );
+  }
+
+  /// GUarda y vuelve a escanear: la biblioteca refleja el cambio enseguida
+  void _apply(ScanSettings s) {
+    state = s;
+    final prefs = ref.read(sharedPrefsProvider);
+    prefs.setBool(_kAll, s.scanAll);
+    prefs.setInt(_kMin, s.minDurationSec);
+    prefs.setBool(_kApps, s.ignoreAppFolders);
+    ref.read(scanControllerProvider.notifier).scan();
+  }
+
+  void setScanAll(bool v) => _apply(state.copyWith(scanAll: v));
+  void setMinDuration(int seconds) =>
+      _apply(state.copyWith(minDurationSec: seconds));
+  void setIgnoreAppFolders(bool v) =>
+      _apply(state.copyWith(ignoreAppFolders: v));
+}
+
+final scanSettingsProvider =
+    NotifierProvider<ScanSettingsNotifier, ScanSettings>(
+      ScanSettingsNotifier.new,
+    );
+
+final excludedFoldersProvider = StreamProvider<List<String>>(
+  (ref) => ref.watch(songsDaoProvider).watchExcluded(),
+);
+
 // ---------- escaneo ----------
 final libraryScannerProvider = Provider<LibraryScanner>(
   (ref) => FileSystemScanner(ref.watch(songsDaoProvider)),
@@ -59,6 +123,12 @@ const kScanVersion = 2;
 const _kScanVersion = 'scan_version';
 
 class ScanState {
+  final bool scanning;
+  final bool walking;
+  final int done;
+  final int total;
+  final ScanError? error;
+
   const ScanState({
     this.scanning = false,
     this.walking = false,
@@ -66,19 +136,30 @@ class ScanState {
     this.total = 0,
     this.error,
   });
-  final bool scanning;
-  final bool walking;
-  final int done;
-  final int total;
-  final ScanError? error;
 }
 
 class ScanController extends Notifier<ScanState> {
+  bool _again = false;
+
   @override
   ScanState build() => const ScanState();
 
+  /// Si se pide un escaneo mientras hay otro en curso, se repite al terminar
+  /// para no perder el último cambio de ajustes.
   Future<void> scan({bool full = false}) async {
-    if (state.scanning) return;
+    if (state.scanning) {
+      _again = true;
+      return;
+    }
+    var forceFull = full;
+    do {
+      _again = false;
+      await _scanOnce(full: forceFull);
+      forceFull = false;
+    } while (_again);
+  }
+
+  Future<void> _scanOnce({required bool full}) async {
     state = const ScanState(scanning: true, walking: true);
     try {
       if (!await ensureMediaPermission()) {
@@ -88,14 +169,19 @@ class ScanController extends Notifier<ScanState> {
       final prefs = ref.read(sharedPrefsProvider);
       final forceFull =
           full || (prefs.getInt(_kScanVersion) ?? 0) < kScanVersion;
+      final settings = ref.read(scanSettingsProvider);
+      final roots = settings.scanAll
+          ? await deviceRoots()
+          : ref.read(musicFoldersProvider);
       final excluded = await ref.read(songsDaoProvider).watchExcluded().first;
-      debugPrint('[Noctune/roots] ${ref.read(musicFoldersProvider)}');
       await for (final prog
           in ref
               .read(libraryScannerProvider)
               .scan(
-                roots: ref.read(musicFoldersProvider),
+                roots: roots,
                 excluded: excluded,
+                ignoreAppFolders: settings.ignoreAppFolders,
+                minDurationMs: settings.minDurationSec * 1000,
                 full: forceFull,
               )) {
         state = ScanState(
@@ -134,10 +220,11 @@ final foldersProvider = StreamProvider<List<FolderRow>>(
 enum SongListKind { album, artist, folder, favorites, history }
 
 class SongListArgs {
-  const SongListArgs(this.kind, this.key, this.title);
   final SongListKind kind;
   final String? key; // null = álbum/artista desconocido
   final String title;
+
+  const SongListArgs(this.kind, this.key, this.title);
 
   @override
   bool operator ==(Object other) =>

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:noctune/core/database/app_database.dart';
 import 'package:noctune/core/database/tables/excluded_folder_table.dart';
+import 'package:noctune/core/database/tables/skipped_files_table.dart';
 import 'package:noctune/core/database/tables/songs_table.dart';
 
 part 'songs_dao.g.dart';
@@ -32,11 +33,25 @@ class SongFingerprint {
   final int id;
   final int size;
   final int modifiedMs;
+  final int durationMs;
 
   const SongFingerprint({
     required this.id,
     required this.size,
     required this.modifiedMs,
+    required this.durationMs,
+  });
+}
+
+class SkipFingerprint {
+  final int size;
+  final int modifiedMs;
+  final int durationMs;
+
+  const SkipFingerprint({
+    required this.size,
+    required this.modifiedMs,
+    required this.durationMs,
   });
 }
 
@@ -52,7 +67,7 @@ class ArtistRow {
   });
 }
 
-@DriftAccessor(tables: [SongsTable, ExcludedFoldersTable])
+@DriftAccessor(tables: [SongsTable, ExcludedFoldersTable, SkippedFilesTable])
 class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   SongsDao(super.attachedDatabase);
 
@@ -145,11 +160,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   /// Inserta o actualiza por ruta (única). Es la operación del escáner.
   Future<void> upsertAll(List<SongsTableCompanion> rows) => batch((b) {
     for (final r in rows) {
-      b.insert(
-        songsTable,
-        r,
-        onConflict: DoUpdate((_) => r, target: [songsTable.path]),
-      );
+      b.insert(songsTable, r, onConflict: DoUpdate((_) => r, target: [songsTable.path]));
     }
   });
 
@@ -160,6 +171,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   Future<int> deleteNotIn(Set<String> existingPaths) =>
       (delete(songsTable)..where((s) => s.path.isNotIn(existingPaths))).go();
 
+  /// Ruta -> (id, tamaño, fecha) para el escaneo incremental.
   Future<Map<String, SongFingerprint>> fingerprints() async {
     final rows =
         await (selectOnly(songsTable)..addColumns([
@@ -167,6 +179,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
               songsTable.path,
               songsTable.fileSize,
               songsTable.fileModifiedMs,
+              songsTable.durationMs,
             ]))
             .get();
     return {
@@ -175,6 +188,7 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
           id: r.read(songsTable.id)!,
           size: r.read(songsTable.fileSize) ?? 0,
           modifiedMs: r.read(songsTable.fileModifiedMs) ?? 0,
+          durationMs: r.read(songsTable.durationMs) ?? 0,
         ),
     };
   }
@@ -195,6 +209,32 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
       ],
     );
   }
+
+  // Archivos bajo la duración mínima
+  Future<Map<String, SkipFingerprint>> skippedFingerprints() async {
+    final rows = await select(skippedFilesTable).get();
+    return {
+      for (final r in rows)
+        r.path: SkipFingerprint(
+          size: r.fileSize,
+          modifiedMs: r.fileModifiedMs,
+          durationMs: r.durationMs,
+        ),
+    };
+  }
+
+  Future<void> upsertSkipped(List<SkippedFilesTableCompanion> rows) =>
+      batch((b) {
+        for (final r in rows) {
+          b.insert(skippedFilesTable, r, mode: InsertMode.insertOrReplace);
+        }
+      });
+
+  Future<int> deleteSkippedByPaths(List<String> paths) =>
+      (delete(skippedFilesTable)..where((s) => s.path.isIn(paths))).go();
+
+  Future<int> deleteByPaths(List<String> paths) =>
+      (delete(songsTable)..where((s) => s.path.isIn(paths))).go();
 
   // Carpetas excluidas
   Stream<List<String>> watchExcluded() =>

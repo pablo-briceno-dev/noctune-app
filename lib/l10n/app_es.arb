@@ -131,5 +131,43 @@
   "eqPop": "Pop",
   "eqJazz": "Jazz",
   "eqClassical": "Clásica",
-  "eqCustom": "Personalizado"
+  "eqCustom": "Personalizado",
+  "sectionAppearance": "Apariencia",
+  "sectionPlayback": "Reproducción",
+  "sectionLibrary": "Biblioteca",
+  "sectionAbout": "Acerca de",
+  "themeLabel": "Tema",
+  "languageLabel": "Idioma",
+  "scanAllTitle": "Escanear todo el dispositivo",
+  "scanAllOn": "Busca en todas las carpetas, incluidas las tarjetas SD",
+  "scanAllOff": "Solo busca en las carpetas que elijas",
+  "minDurationTitle": "Duración mínima",
+  "minDurationSubtitle": "Ignora audios más cortos, como notas de voz y audios de redes sociales",
+  "durationOff": "Sin límite",
+  "durationSeconds": "{seconds} s",
+  "ignoreAppFoldersTitle": "Ignorar carpetas de mensajería",
+  "ignoreAppFoldersSubtitle": "WhatsApp, Telegram, Signal, Instagram y similares, además de tonos y grabaciones del sistema",
+  "excludedFoldersTitle": "Carpetas excluidas",
+  "excludedCount": "{count, plural, =0{Ninguna} =1{1 carpeta} other{{count} carpetas}}",
+  "excludedFoldersHelp": "Estas carpetas y sus subcarpetas se ignoran al escanear",
+  "excludedEmpty": "No has excluido ninguna carpeta",
+  "excludeFolder": "Excluir una carpeta",
+  "removeExclusion": "Dejar de excluir",
+  "fullRescan": "Reescaneo completo",
+  "fullRescanSubtitle": "Vuelve a leer todos los archivos",
+  "aboutTagline": "Reproductor de música local, sin anuncios ni conexión",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@excludedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

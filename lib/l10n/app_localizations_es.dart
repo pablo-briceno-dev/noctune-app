@@ -354,4 +354,92 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eqCustom => 'Personalizado';
+
+  @override
+  String get sectionAppearance => 'Apariencia';
+
+  @override
+  String get sectionPlayback => 'Reproducción';
+
+  @override
+  String get sectionLibrary => 'Biblioteca';
+
+  @override
+  String get sectionAbout => 'Acerca de';
+
+  @override
+  String get themeLabel => 'Tema';
+
+  @override
+  String get languageLabel => 'Idioma';
+
+  @override
+  String get scanAllTitle => 'Escanear todo el dispositivo';
+
+  @override
+  String get scanAllOn =>
+      'Busca en todas las carpetas, incluidas las tarjetas SD';
+
+  @override
+  String get scanAllOff => 'Solo busca en las carpetas que elijas';
+
+  @override
+  String get minDurationTitle => 'Duración mínima';
+
+  @override
+  String get minDurationSubtitle =>
+      'Ignora audios más cortos, como notas de voz y audios de redes sociales';
+
+  @override
+  String get durationOff => 'Sin límite';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get ignoreAppFoldersTitle => 'Ignorar carpetas de mensajería';
+
+  @override
+  String get ignoreAppFoldersSubtitle =>
+      'WhatsApp, Telegram, Signal, Instagram y similares, además de tonos y grabaciones del sistema';
+
+  @override
+  String get excludedFoldersTitle => 'Carpetas excluidas';
+
+  @override
+  String excludedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count carpetas',
+      one: '1 carpeta',
+      zero: 'Ninguna',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excludedFoldersHelp =>
+      'Estas carpetas y sus subcarpetas se ignoran al escanear';
+
+  @override
+  String get excludedEmpty => 'No has excluido ninguna carpeta';
+
+  @override
+  String get excludeFolder => 'Excluir una carpeta';
+
+  @override
+  String get removeExclusion => 'Dejar de excluir';
+
+  @override
+  String get fullRescan => 'Reescaneo completo';
+
+  @override
+  String get fullRescanSubtitle => 'Vuelve a leer todos los archivos';
+
+  @override
+  String get aboutTagline =>
+      'Reproductor de música local, sin anuncios ni conexión';
 }

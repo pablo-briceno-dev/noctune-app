@@ -351,4 +351,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eqCustom => 'Custom';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionPlayback => 'Playback';
+
+  @override
+  String get sectionLibrary => 'Library';
+
+  @override
+  String get sectionAbout => 'About';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get scanAllTitle => 'Scan the whole device';
+
+  @override
+  String get scanAllOn => 'Searches every folder, including SD cards';
+
+  @override
+  String get scanAllOff => 'Only searches the folders you choose';
+
+  @override
+  String get minDurationTitle => 'Minimum length';
+
+  @override
+  String get minDurationSubtitle =>
+      'Skips shorter audio, like voice notes and social media clips';
+
+  @override
+  String get durationOff => 'No limit';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get ignoreAppFoldersTitle => 'Ignore messaging app folders';
+
+  @override
+  String get ignoreAppFoldersSubtitle =>
+      'WhatsApp, Telegram, Signal, Instagram and similar, plus system ringtones and recordings';
+
+  @override
+  String get excludedFoldersTitle => 'Excluded folders';
+
+  @override
+  String excludedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '1 folder',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excludedFoldersHelp =>
+      'These folders and their subfolders are skipped when scanning';
+
+  @override
+  String get excludedEmpty => 'You haven\'t excluded any folder';
+
+  @override
+  String get excludeFolder => 'Exclude a folder';
+
+  @override
+  String get removeExclusion => 'Stop excluding';
+
+  @override
+  String get fullRescan => 'Full rescan';
+
+  @override
+  String get fullRescanSubtitle => 'Reads every file again';
+
+  @override
+  String get aboutTagline => 'Local music player, no ads, no internet needed';
 }

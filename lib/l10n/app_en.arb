@@ -131,5 +131,43 @@
   "eqPop": "Pop",
   "eqJazz": "Jazz",
   "eqClassical": "Classical",
-  "eqCustom": "Custom"
+  "eqCustom": "Custom",
+  "sectionAppearance": "Appearance",
+  "sectionPlayback": "Playback",
+  "sectionLibrary": "Library",
+  "sectionAbout": "About",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+  "scanAllTitle": "Scan the whole device",
+  "scanAllOn": "Searches every folder, including SD cards",
+  "scanAllOff": "Only searches the folders you choose",
+  "minDurationTitle": "Minimum length",
+  "minDurationSubtitle": "Skips shorter audio, like voice notes and social media clips",
+  "durationOff": "No limit",
+  "durationSeconds": "{seconds} s",
+  "ignoreAppFoldersTitle": "Ignore messaging app folders",
+  "ignoreAppFoldersSubtitle": "WhatsApp, Telegram, Signal, Instagram and similar, plus system ringtones and recordings",
+  "excludedFoldersTitle": "Excluded folders",
+  "excludedCount": "{count, plural, =0{None} =1{1 folder} other{{count} folders}}",
+  "excludedFoldersHelp": "These folders and their subfolders are skipped when scanning",
+  "excludedEmpty": "You haven't excluded any folder",
+  "excludeFolder": "Exclude a folder",
+  "removeExclusion": "Stop excluding",
+  "fullRescan": "Full rescan",
+  "fullRescanSubtitle": "Reads every file again",
+  "aboutTagline": "Local music player, no ads, no internet needed",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@excludedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

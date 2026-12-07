@@ -12,6 +12,7 @@ import 'package:noctune/features/player/presentation/now_playing_page.dart';
 import 'package:noctune/features/playlists/presentation/playlist_detail_page.dart';
 import 'package:noctune/features/playlists/presentation/playlists_page.dart';
 import 'package:noctune/features/search/presentation/search_page.dart';
+import 'package:noctune/features/settings/presentation/excluded_folders_page.dart';
 import 'package:noctune/features/settings/presentation/settings_page.dart';
 
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -108,6 +109,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.settings,
         parentNavigatorKey: _rootKey,
         builder: (context, state) => const SettingsPage(),
+        routes: [
+          GoRoute(
+            path: AppRoutes.excluded,
+            parentNavigatorKey: _rootKey,
+            builder: (context, state) => const ExcludedFoldersPage(),
+          ),
+        ],
       ),
     ],
   );

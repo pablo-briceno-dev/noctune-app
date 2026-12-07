@@ -745,6 +745,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Personalizado'**
   String get eqCustom;
+
+  /// No description provided for @sectionAppearance.
+  ///
+  /// In es, this message translates to:
+  /// **'Apariencia'**
+  String get sectionAppearance;
+
+  /// No description provided for @sectionPlayback.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducción'**
+  String get sectionPlayback;
+
+  /// No description provided for @sectionLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'Biblioteca'**
+  String get sectionLibrary;
+
+  /// No description provided for @sectionAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Acerca de'**
+  String get sectionAbout;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema'**
+  String get themeLabel;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get languageLabel;
+
+  /// No description provided for @scanAllTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear todo el dispositivo'**
+  String get scanAllTitle;
+
+  /// No description provided for @scanAllOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca en todas las carpetas, incluidas las tarjetas SD'**
+  String get scanAllOn;
+
+  /// No description provided for @scanAllOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo busca en las carpetas que elijas'**
+  String get scanAllOff;
+
+  /// No description provided for @minDurationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración mínima'**
+  String get minDurationTitle;
+
+  /// No description provided for @minDurationSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ignora audios más cortos, como notas de voz y audios de redes sociales'**
+  String get minDurationSubtitle;
+
+  /// No description provided for @durationOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin límite'**
+  String get durationOff;
+
+  /// No description provided for @durationSeconds.
+  ///
+  /// In es, this message translates to:
+  /// **'{seconds} s'**
+  String durationSeconds(int seconds);
+
+  /// No description provided for @ignoreAppFoldersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ignorar carpetas de mensajería'**
+  String get ignoreAppFoldersTitle;
+
+  /// No description provided for @ignoreAppFoldersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp, Telegram, Signal, Instagram y similares, además de tonos y grabaciones del sistema'**
+  String get ignoreAppFoldersSubtitle;
+
+  /// No description provided for @excludedFoldersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Carpetas excluidas'**
+  String get excludedFoldersTitle;
+
+  /// No description provided for @excludedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Ninguna} =1{1 carpeta} other{{count} carpetas}}'**
+  String excludedCount(int count);
+
+  /// No description provided for @excludedFoldersHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Estas carpetas y sus subcarpetas se ignoran al escanear'**
+  String get excludedFoldersHelp;
+
+  /// No description provided for @excludedEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No has excluido ninguna carpeta'**
+  String get excludedEmpty;
+
+  /// No description provided for @excludeFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Excluir una carpeta'**
+  String get excludeFolder;
+
+  /// No description provided for @removeExclusion.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar de excluir'**
+  String get removeExclusion;
+
+  /// No description provided for @fullRescan.
+  ///
+  /// In es, this message translates to:
+  /// **'Reescaneo completo'**
+  String get fullRescan;
+
+  /// No description provided for @fullRescanSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelve a leer todos los archivos'**
+  String get fullRescanSubtitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproductor de música local, sin anuncios ni conexión'**
+  String get aboutTagline;
 }
 
 class _AppLocalizationsDelegate

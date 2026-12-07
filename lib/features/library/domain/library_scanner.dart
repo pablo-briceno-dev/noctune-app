@@ -9,12 +9,13 @@ class ScanProgress {
 }
 
 /// Contrato del escáner. Hoy hay una implementación sobre el sistema de
-/// archivos (Android, Windows y Linux); si hiciera falta MediaStore o iOS,
-/// se añade otra sin tocar el resto de la app
+/// archivos (Android, Windows y Linux).
 abstract class LibraryScanner {
   Stream<ScanProgress> scan({
     required List<String> roots,
     required List<String> excluded,
+    bool ignoreAppFolders = true,
+    int minDurationMs = 0,
     bool full = false,
   });
 }

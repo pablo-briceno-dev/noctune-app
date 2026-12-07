@@ -20,13 +20,27 @@ const audioExtensions = {
 };
 
 class FoundFile {
-  const FoundFile(this.path, this.size, this.modifiedMs);
   final String path;
   final int size;
   final int modifiedMs;
+
+  const FoundFile(this.path, this.size, this.modifiedMs);
 }
 
 class ScannedTrack {
+  final String path;
+  final String title;
+  final String? artist;
+  final String? album;
+  final String? genre;
+  final int? trackNumber;
+  final int? year;
+  final int durationMs;
+  final String folderPath;
+  final int fileSize;
+  final int fileModifiedMs;
+  final String? artworkPath;
+
   const ScannedTrack({
     required this.path,
     required this.title,
@@ -41,23 +55,14 @@ class ScannedTrack {
     this.year,
     this.artworkPath,
   });
-  final String path;
-  final String title;
-  final String? artist;
-  final String? album;
-  final String? genre;
-  final int? trackNumber;
-  final int? year;
-  final int durationMs;
-  final String folderPath;
-  final int fileSize;
-  final int fileModifiedMs;
-  final String? artworkPath;
 }
 
 /// Recorre las carpetas en un isolate para no bloquear la interfaz.
-Future<List<FoundFile>> walkRoots(List<String> roots, List<String> excluded) =>
-    Isolate.run(() => _walk(roots, excluded));
+Future<List<FoundFile>> walkRoots(
+  List<String> roots,
+  List<String> excluded, {
+  bool ignoreAppFolders = false,
+}) => Isolate.run(() => _walk(roots, excluded, ignoreAppFolders));
 
 /// Lee etiquetas y carátulas de un lote de archivos, también en un isolate.
 Future<List<ScannedTrack>> readBatchInIsolate(
@@ -65,46 +70,111 @@ Future<List<ScannedTrack>> readBatchInIsolate(
   String coversDir,
 ) => Isolate.run(() => _readBatch(files, coversDir));
 
-Future<List<FoundFile>> _walk(List<String> roots, List<String> excluded) async {
-  final found =
-      <String, FoundFile>{}; // evita duplicados si las raíces se solapan
-  final noMedia = <String>[];
+/// Carpetas de apps de mensajería y del sistema cuyo audio no es música.
+bool isAppFolderName(String name) {
+  final n = name.toLowerCase();
+  return n.startsWith('whatsapp') ||
+      n.startsWith('telegram') ||
+      const {
+        'signal',
+        'viber',
+        'wechat',
+        'messenger',
+        'instagram',
+        'snapchat',
+        'tiktok',
+        'facebook',
+        'discord',
+        'ringtones',
+        'notifications',
+        'alarms',
+        'recordings',
+        'voice recorder',
+        'sound recorder',
+        'call recordings',
+      }.contains(n);
+}
+
+const _skipDirNames = {
+  'node_modules',
+  'AppData',
+  r'$RECYCLE.BIN',
+  'System Volume Information',
+};
+
+/// Recorrido propio (en vez de recursive: true) para PODAR: las carpetas
+/// excluidas, ocultas, de apps y con .nomedia no se recorren, así que escanear
+/// todo el dispositivo no entra en WhatsApp ni en Android/.
+Future<List<FoundFile>> _walk(
+  List<String> roots,
+  List<String> excluded,
+  bool ignoreApp,
+) async {
+  final found = <String, FoundFile>{};
+  final rootSet = roots.toSet();
+  final visited = <String>{};
   bool isExcluded(String path) =>
       excluded.any((e) => path == e || p.isWithin(e, path));
 
   for (final root in roots) {
-    final dir = Directory(root);
-    if (!dir.existsSync()) continue;
-    final stream = dir
-        .list(recursive: true, followLinks: false)
-        .handleError((Object _) {});
-    await for (final e in stream) {
-      if (e is! File) continue;
-      final name = p.basename(e.path);
-      if (name == '.nomedia') {
-        noMedia.add(p.dirname(e.path));
+    if (isExcluded(root)) continue;
+    final stack = <String>[root];
+    while (stack.isNotEmpty) {
+      final dirPath = stack.removeLast();
+      if (!visited.add(dirPath)) continue;
+
+      final files = <File>[];
+      final subdirs = <String>[];
+      var noMedia = false;
+      try {
+        final stream = Directory(dirPath)
+            .list(followLinks: false)
+            .handleError((Object _) {});
+        await for (final e in stream) {
+          final name = p.basename(e.path);
+          if (e is File) {
+            if (name == '.nomedia') {
+              noMedia = true;
+            } else {
+              files.add(e);
+            }
+          } else if (e is Directory) {
+            subdirs.add(e.path);
+          }
+        }
+      } catch (_) {
         continue;
       }
-      if (!audioExtensions.contains(p.extension(name).toLowerCase())) continue;
-      if (_isHidden(e.path, root) || isExcluded(e.path)) continue;
-      try {
-        final st = e.statSync();
-        found[e.path] = FoundFile(
-          e.path,
-          st.size,
-          st.modified.millisecondsSinceEpoch,
-        );
-      } catch (_) {}
+      if (noMedia)
+        continue; // Android: .nomedia ignora la carpeta y sus subcarpetas
+
+      for (final f in files) {
+        final name = p.basename(f.path);
+        if (name.startsWith('.')) continue;
+        if (!audioExtensions.contains(p.extension(name).toLowerCase()))
+          continue;
+        try {
+          final st = f.statSync();
+          found[f.path] = FoundFile(
+            f.path,
+            st.size,
+            st.modified.millisecondsSinceEpoch,
+          );
+        } catch (_) {}
+      }
+      for (final d in subdirs) {
+        final name = p.basename(d);
+        if (name.startsWith('.')) continue;
+        if (_skipDirNames.contains(name)) continue;
+        if (name == 'Android' && rootSet.contains(dirPath)) continue;
+        if (ignoreApp && isAppFolderName(name)) continue;
+        if (isExcluded(d)) continue;
+        stack.add(d);
+      }
     }
   }
-  return [
-    for (final f in found.values)
-      if (!noMedia.any((d) => p.isWithin(d, f.path))) f,
-  ];
+  return found.values.toList();
 }
-
-bool _isHidden(String path, String root) =>
-    p.split(p.relative(path, from: root)).any((s) => s.startsWith('.'));
 
 List<ScannedTrack> _readBatch(List<FoundFile> files, String coversDir) {
   Directory(coversDir).createSync(recursive: true);

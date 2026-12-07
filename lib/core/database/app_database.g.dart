@@ -2820,6 +2820,325 @@ class ExcludedFoldersTableCompanion extends UpdateCompanion<ExcludedFolder> {
   }
 }
 
+class $SkippedFilesTableTable extends SkippedFilesTable
+    with TableInfo<$SkippedFilesTableTable, SkippedFile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SkippedFilesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileSizeMeta = const VerificationMeta(
+    'fileSize',
+  );
+  @override
+  late final GeneratedColumn<int> fileSize = GeneratedColumn<int>(
+    'file_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _fileModifiedMsMeta = const VerificationMeta(
+    'fileModifiedMs',
+  );
+  @override
+  late final GeneratedColumn<int> fileModifiedMs = GeneratedColumn<int>(
+    'file_modified_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    path,
+    fileSize,
+    fileModifiedMs,
+    durationMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'skipped_files_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SkippedFile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    if (data.containsKey('file_size')) {
+      context.handle(
+        _fileSizeMeta,
+        fileSize.isAcceptableOrUnknown(data['file_size']!, _fileSizeMeta),
+      );
+    }
+    if (data.containsKey('file_modified_ms')) {
+      context.handle(
+        _fileModifiedMsMeta,
+        fileModifiedMs.isAcceptableOrUnknown(
+          data['file_modified_ms']!,
+          _fileModifiedMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {path};
+  @override
+  SkippedFile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SkippedFile(
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+      fileSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_size'],
+      )!,
+      fileModifiedMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_modified_ms'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $SkippedFilesTableTable createAlias(String alias) {
+    return $SkippedFilesTableTable(attachedDatabase, alias);
+  }
+}
+
+class SkippedFile extends DataClass implements Insertable<SkippedFile> {
+  final String path;
+  final int fileSize;
+  final int fileModifiedMs;
+  final int durationMs;
+  const SkippedFile({
+    required this.path,
+    required this.fileSize,
+    required this.fileModifiedMs,
+    required this.durationMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['path'] = Variable<String>(path);
+    map['file_size'] = Variable<int>(fileSize);
+    map['file_modified_ms'] = Variable<int>(fileModifiedMs);
+    map['duration_ms'] = Variable<int>(durationMs);
+    return map;
+  }
+
+  SkippedFilesTableCompanion toCompanion(bool nullToAbsent) {
+    return SkippedFilesTableCompanion(
+      path: Value(path),
+      fileSize: Value(fileSize),
+      fileModifiedMs: Value(fileModifiedMs),
+      durationMs: Value(durationMs),
+    );
+  }
+
+  factory SkippedFile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SkippedFile(
+      path: serializer.fromJson<String>(json['path']),
+      fileSize: serializer.fromJson<int>(json['fileSize']),
+      fileModifiedMs: serializer.fromJson<int>(json['fileModifiedMs']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'path': serializer.toJson<String>(path),
+      'fileSize': serializer.toJson<int>(fileSize),
+      'fileModifiedMs': serializer.toJson<int>(fileModifiedMs),
+      'durationMs': serializer.toJson<int>(durationMs),
+    };
+  }
+
+  SkippedFile copyWith({
+    String? path,
+    int? fileSize,
+    int? fileModifiedMs,
+    int? durationMs,
+  }) => SkippedFile(
+    path: path ?? this.path,
+    fileSize: fileSize ?? this.fileSize,
+    fileModifiedMs: fileModifiedMs ?? this.fileModifiedMs,
+    durationMs: durationMs ?? this.durationMs,
+  );
+  SkippedFile copyWithCompanion(SkippedFilesTableCompanion data) {
+    return SkippedFile(
+      path: data.path.present ? data.path.value : this.path,
+      fileSize: data.fileSize.present ? data.fileSize.value : this.fileSize,
+      fileModifiedMs: data.fileModifiedMs.present
+          ? data.fileModifiedMs.value
+          : this.fileModifiedMs,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SkippedFile(')
+          ..write('path: $path, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('fileModifiedMs: $fileModifiedMs, ')
+          ..write('durationMs: $durationMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(path, fileSize, fileModifiedMs, durationMs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SkippedFile &&
+          other.path == this.path &&
+          other.fileSize == this.fileSize &&
+          other.fileModifiedMs == this.fileModifiedMs &&
+          other.durationMs == this.durationMs);
+}
+
+class SkippedFilesTableCompanion extends UpdateCompanion<SkippedFile> {
+  final Value<String> path;
+  final Value<int> fileSize;
+  final Value<int> fileModifiedMs;
+  final Value<int> durationMs;
+  final Value<int> rowid;
+  const SkippedFilesTableCompanion({
+    this.path = const Value.absent(),
+    this.fileSize = const Value.absent(),
+    this.fileModifiedMs = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SkippedFilesTableCompanion.insert({
+    required String path,
+    this.fileSize = const Value.absent(),
+    this.fileModifiedMs = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : path = Value(path);
+  static Insertable<SkippedFile> custom({
+    Expression<String>? path,
+    Expression<int>? fileSize,
+    Expression<int>? fileModifiedMs,
+    Expression<int>? durationMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (path != null) 'path': path,
+      if (fileSize != null) 'file_size': fileSize,
+      if (fileModifiedMs != null) 'file_modified_ms': fileModifiedMs,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SkippedFilesTableCompanion copyWith({
+    Value<String>? path,
+    Value<int>? fileSize,
+    Value<int>? fileModifiedMs,
+    Value<int>? durationMs,
+    Value<int>? rowid,
+  }) {
+    return SkippedFilesTableCompanion(
+      path: path ?? this.path,
+      fileSize: fileSize ?? this.fileSize,
+      fileModifiedMs: fileModifiedMs ?? this.fileModifiedMs,
+      durationMs: durationMs ?? this.durationMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (fileSize.present) {
+      map['file_size'] = Variable<int>(fileSize.value);
+    }
+    if (fileModifiedMs.present) {
+      map['file_modified_ms'] = Variable<int>(fileModifiedMs.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SkippedFilesTableCompanion(')
+          ..write('path: $path, ')
+          ..write('fileSize: $fileSize, ')
+          ..write('fileModifiedMs: $fileModifiedMs, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2837,6 +3156,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $PlaybackStatesTableTable(this);
   late final $ExcludedFoldersTableTable excludedFoldersTable =
       $ExcludedFoldersTableTable(this);
+  late final $SkippedFilesTableTable skippedFilesTable =
+      $SkippedFilesTableTable(this);
   late final Index songsAlbumIdx = Index(
     'songs_album_idx',
     'CREATE INDEX songs_album_idx ON songs_table (album)',
@@ -2867,6 +3188,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     queueItemsTable,
     playbackStatesTable,
     excludedFoldersTable,
+    skippedFilesTable,
     songsAlbumIdx,
     songsArtistIdx,
     songsFolderIdx,
@@ -5625,6 +5947,205 @@ typedef $$ExcludedFoldersTableTableProcessedTableManager =
       ExcludedFolder,
       PrefetchHooks Function()
     >;
+typedef $$SkippedFilesTableTableCreateCompanionBuilder =
+    SkippedFilesTableCompanion Function({
+      required String path,
+      Value<int> fileSize,
+      Value<int> fileModifiedMs,
+      Value<int> durationMs,
+      Value<int> rowid,
+    });
+typedef $$SkippedFilesTableTableUpdateCompanionBuilder =
+    SkippedFilesTableCompanion Function({
+      Value<String> path,
+      Value<int> fileSize,
+      Value<int> fileModifiedMs,
+      Value<int> durationMs,
+      Value<int> rowid,
+    });
+
+class $$SkippedFilesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SkippedFilesTableTable> {
+  $$SkippedFilesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileModifiedMs => $composableBuilder(
+    column: $table.fileModifiedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SkippedFilesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SkippedFilesTableTable> {
+  $$SkippedFilesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileSize => $composableBuilder(
+    column: $table.fileSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileModifiedMs => $composableBuilder(
+    column: $table.fileModifiedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SkippedFilesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SkippedFilesTableTable> {
+  $$SkippedFilesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<int> get fileSize =>
+      $composableBuilder(column: $table.fileSize, builder: (column) => column);
+
+  GeneratedColumn<int> get fileModifiedMs => $composableBuilder(
+    column: $table.fileModifiedMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+}
+
+class $$SkippedFilesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SkippedFilesTableTable,
+          SkippedFile,
+          $$SkippedFilesTableTableFilterComposer,
+          $$SkippedFilesTableTableOrderingComposer,
+          $$SkippedFilesTableTableAnnotationComposer,
+          $$SkippedFilesTableTableCreateCompanionBuilder,
+          $$SkippedFilesTableTableUpdateCompanionBuilder,
+          (
+            SkippedFile,
+            BaseReferences<_$AppDatabase, $SkippedFilesTableTable, SkippedFile>,
+          ),
+          SkippedFile,
+          PrefetchHooks Function()
+        > {
+  $$SkippedFilesTableTableTableManager(
+    _$AppDatabase db,
+    $SkippedFilesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SkippedFilesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SkippedFilesTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SkippedFilesTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> path = const Value.absent(),
+                Value<int> fileSize = const Value.absent(),
+                Value<int> fileModifiedMs = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SkippedFilesTableCompanion(
+                path: path,
+                fileSize: fileSize,
+                fileModifiedMs: fileModifiedMs,
+                durationMs: durationMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String path,
+                Value<int> fileSize = const Value.absent(),
+                Value<int> fileModifiedMs = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SkippedFilesTableCompanion.insert(
+                path: path,
+                fileSize: fileSize,
+                fileModifiedMs: fileModifiedMs,
+                durationMs: durationMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SkippedFilesTableTable, SkippedFile>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SkippedFilesTableTable,
+                    SkippedFile
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SkippedFilesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SkippedFilesTableTable,
+      SkippedFile,
+      $$SkippedFilesTableTableFilterComposer,
+      $$SkippedFilesTableTableOrderingComposer,
+      $$SkippedFilesTableTableAnnotationComposer,
+      $$SkippedFilesTableTableCreateCompanionBuilder,
+      $$SkippedFilesTableTableUpdateCompanionBuilder,
+      (
+        SkippedFile,
+        BaseReferences<_$AppDatabase, $SkippedFilesTableTable, SkippedFile>,
+      ),
+      SkippedFile,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5645,4 +6166,6 @@ class $AppDatabaseManager {
       $$PlaybackStatesTableTableTableManager(_db, _db.playbackStatesTable);
   $$ExcludedFoldersTableTableTableManager get excludedFoldersTable =>
       $$ExcludedFoldersTableTableTableManager(_db, _db.excludedFoldersTable);
+  $$SkippedFilesTableTableTableManager get skippedFilesTable =>
+      $$SkippedFilesTableTableTableManager(_db, _db.skippedFilesTable);
 }
