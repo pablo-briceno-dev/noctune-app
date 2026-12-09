@@ -9,9 +9,8 @@ import 'package:noctune/features/library/application/library_providers.dart';
 import 'package:noctune/features/library/presentation/song_tile.dart';
 
 class SongListPage extends ConsumerWidget {
-  final SongListArgs args;
-  
   const SongListPage({super.key, required this.args});
+  final SongListArgs args;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,8 +31,13 @@ class SongListPage extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: l.playAll,
-            onPressed: songs.isEmpty ? null : () => service.loadSongs(songs),
+            onPressed: songs.isEmpty ? null : () => service.playInOrder(songs),
             icon: const Icon(Icons.play_arrow),
+          ),
+          IconButton(
+            tooltip: l.shuffleAll,
+            onPressed: songs.isEmpty ? null : () => service.playShuffled(songs),
+            icon: const Icon(Icons.shuffle),
           ),
         ],
       ),
@@ -41,9 +45,11 @@ class SongListPage extends ConsumerWidget {
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(empty,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: context.tokens.muted)),
+                child: Text(
+                  empty,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: context.tokens.muted),
+                ),
               ),
             )
           : ListView.builder(

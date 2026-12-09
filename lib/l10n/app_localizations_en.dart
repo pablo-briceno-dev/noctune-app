@@ -437,4 +437,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTagline => 'Local music player, no ads, no internet needed';
+
+  @override
+  String get sortTitle => 'Sort';
+
+  @override
+  String get sortByTitle => 'Title';
+
+  @override
+  String get sortByArtist => 'Artist';
+
+  @override
+  String get sortByAlbum => 'Album';
+
+  @override
+  String get sortByAdded => 'Date added';
+
+  @override
+  String get sortByDuration => 'Length';
+
+  @override
+  String get sortAddedHint =>
+      'Based on the file\'s date: when it was copied, downloaded or modified';
+
+  @override
+  String get sortAZ => 'A → Z';
+
+  @override
+  String get sortZA => 'Z → A';
+
+  @override
+  String get sortOldest => 'Oldest';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortShortest => 'Shortest';
+
+  @override
+  String get sortLongest => 'Longest';
+
+  @override
+  String get playLabel => 'Play';
+
+  @override
+  String get shuffleAll => 'Shuffle';
 }

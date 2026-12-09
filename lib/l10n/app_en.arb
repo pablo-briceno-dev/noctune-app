@@ -169,5 +169,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sortTitle": "Sort",
+  "sortByTitle": "Title",
+  "sortByArtist": "Artist",
+  "sortByAlbum": "Album",
+  "sortByAdded": "Date added",
+  "sortByDuration": "Length",
+  "sortAddedHint": "Based on the file's date: when it was copied, downloaded or modified",
+  "sortAZ": "A → Z",
+  "sortZA": "Z → A",
+  "sortOldest": "Oldest",
+  "sortNewest": "Newest",
+  "sortShortest": "Shortest",
+  "sortLongest": "Longest",
+  "playLabel": "Play",
+  "shuffleAll": "Shuffle"
 }

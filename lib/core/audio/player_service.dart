@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
@@ -6,17 +7,18 @@ import 'package:noctune/core/database/app_database.dart';
 
 /// Envuelve just_audio. La UI nunca usa AudioPlayer directamente.
 class PlayerService {
-  /// Solo existe en Android
-  final AndroidEqualizer? equalizer;
-  late final AudioPlayer player;
-
   PlayerService() : equalizer = Platform.isAndroid ? AndroidEqualizer() : null {
+    // El ecualizador debe declararse al crear el reproductor.
     player = AudioPlayer(
       audioPipeline: equalizer == null
           ? null
           : AudioPipeline(androidAudioEffects: [equalizer!]),
     );
   }
+
+  /// Solo existe en Android.
+  final AndroidEqualizer? equalizer;
+  late final AudioPlayer player;
 
   /// Solo se pasa la carátula si el archivo se puede abrir; si no, el servicio
   /// de audio de Android falla al decodificarla.
@@ -55,6 +57,26 @@ class PlayerService {
 
   Future<void> loadSongs(List<Song> songs, {int startIndex = 0}) async {
     await player.setAudioSources(_sources(songs), initialIndex: startIndex);
+    await player.play();
+  }
+
+  /// Reproduce en el orden dado y apaga el modo aleatorio.
+  Future<void> playInOrder(List<Song> songs, {int startIndex = 0}) async {
+    if (songs.isEmpty) return;
+    await player.setShuffleModeEnabled(false);
+    await loadSongs(songs, startIndex: startIndex);
+  }
+
+  /// Mezcla toda la lista, empieza por una canción al azar y deja el modo
+  /// aleatorio activado.
+  Future<void> playShuffled(List<Song> songs) async {
+    if (songs.isEmpty) return;
+    await player.setAudioSources(
+      _sources(songs),
+      initialIndex: Random().nextInt(songs.length),
+    );
+    await player.shuffle();
+    await player.setShuffleModeEnabled(true);
     await player.play();
   }
 

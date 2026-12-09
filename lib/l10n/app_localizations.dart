@@ -889,6 +889,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reproductor de música local, sin anuncios ni conexión'**
   String get aboutTagline;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenar'**
+  String get sortTitle;
+
+  /// No description provided for @sortByTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get sortByTitle;
+
+  /// No description provided for @sortByArtist.
+  ///
+  /// In es, this message translates to:
+  /// **'Artista'**
+  String get sortByArtist;
+
+  /// No description provided for @sortByAlbum.
+  ///
+  /// In es, this message translates to:
+  /// **'Álbum'**
+  String get sortByAlbum;
+
+  /// No description provided for @sortByAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de añadido'**
+  String get sortByAdded;
+
+  /// No description provided for @sortByDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get sortByDuration;
+
+  /// No description provided for @sortAddedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Según la fecha del archivo: cuándo se copió, descargó o modificó'**
+  String get sortAddedHint;
+
+  /// No description provided for @sortAZ.
+  ///
+  /// In es, this message translates to:
+  /// **'A → Z'**
+  String get sortAZ;
+
+  /// No description provided for @sortZA.
+  ///
+  /// In es, this message translates to:
+  /// **'Z → A'**
+  String get sortZA;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más antiguas'**
+  String get sortOldest;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más recientes'**
+  String get sortNewest;
+
+  /// No description provided for @sortShortest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más cortas'**
+  String get sortShortest;
+
+  /// No description provided for @sortLongest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más largas'**
+  String get sortLongest;
+
+  /// No description provided for @playLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir'**
+  String get playLabel;
+
+  /// No description provided for @shuffleAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Mezclar'**
+  String get shuffleAll;
 }
 
 class _AppLocalizationsDelegate

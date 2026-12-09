@@ -169,5 +169,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sortTitle": "Ordenar",
+  "sortByTitle": "Título",
+  "sortByArtist": "Artista",
+  "sortByAlbum": "Álbum",
+  "sortByAdded": "Fecha de añadido",
+  "sortByDuration": "Duración",
+  "sortAddedHint": "Según la fecha del archivo: cuándo se copió, descargó o modificó",
+  "sortAZ": "A → Z",
+  "sortZA": "Z → A",
+  "sortOldest": "Más antiguas",
+  "sortNewest": "Más recientes",
+  "sortShortest": "Más cortas",
+  "sortLongest": "Más largas",
+  "playLabel": "Reproducir",
+  "shuffleAll": "Mezclar"
 }

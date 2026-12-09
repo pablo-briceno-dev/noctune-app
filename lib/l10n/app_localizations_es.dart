@@ -442,4 +442,50 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get aboutTagline =>
       'Reproductor de música local, sin anuncios ni conexión';
+
+  @override
+  String get sortTitle => 'Ordenar';
+
+  @override
+  String get sortByTitle => 'Título';
+
+  @override
+  String get sortByArtist => 'Artista';
+
+  @override
+  String get sortByAlbum => 'Álbum';
+
+  @override
+  String get sortByAdded => 'Fecha de añadido';
+
+  @override
+  String get sortByDuration => 'Duración';
+
+  @override
+  String get sortAddedHint =>
+      'Según la fecha del archivo: cuándo se copió, descargó o modificó';
+
+  @override
+  String get sortAZ => 'A → Z';
+
+  @override
+  String get sortZA => 'Z → A';
+
+  @override
+  String get sortOldest => 'Más antiguas';
+
+  @override
+  String get sortNewest => 'Más recientes';
+
+  @override
+  String get sortShortest => 'Más cortas';
+
+  @override
+  String get sortLongest => 'Más largas';
+
+  @override
+  String get playLabel => 'Reproducir';
+
+  @override
+  String get shuffleAll => 'Mezclar';
 }
