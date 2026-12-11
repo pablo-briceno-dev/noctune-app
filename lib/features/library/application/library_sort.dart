@@ -23,7 +23,7 @@ class LibrarySortNotifier extends Notifier<LibrarySort> {
   @override
   LibrarySort build() {
     final prefs = ref.watch(sharedPrefsProvider);
-    final i = (prefs.getInt(_kKey) ?? 0).clamp(
+    final i = (prefs.getInt(_kKey) ?? 3).clamp(
       0,
       SongSortKey.values.length - 1,
     );

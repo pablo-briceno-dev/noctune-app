@@ -199,12 +199,19 @@ class _SongsTab extends ConsumerWidget {
                 l.songCount(songs.length),
                 style: TextStyle(color: context.tokens.muted),
               ),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: () => showSortSheet(context, songs: true),
-                icon: const Icon(Icons.swap_vert, size: 18),
-                label: Text(
-                  '${sortKeyLabel(l, sort.key)} · ${sortDirLabel(l, sort.key, sort.ascending)}',
+              const SizedBox(width: 8),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () => showSortSheet(context, songs: true),
+                    icon: const Icon(Icons.swap_vert, size: 18),
+                    label: Text(
+                      '${sortKeyLabel(l, sort.key)} · ${sortDirLabel(l, sort.key, sort.ascending)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
               ),
             ],
