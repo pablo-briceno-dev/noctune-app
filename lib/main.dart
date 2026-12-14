@@ -11,6 +11,7 @@ Future<void> main() async {
     androidNotificationChannelId: 'pablobricenodev.noctune.audio',
     androidNotificationChannelName: 'Noctune',
     androidNotificationOngoing: true,
+    androidNotificationIcon: 'drawable/ic_stat_noctune',
   );
 
   final prefs = await SharedPreferences.getInstance();
