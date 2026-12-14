@@ -30,10 +30,6 @@ fun RepositoryHandler.useMirrorForDependencies() {
 
 settingsEvaluated {
     pluginManagement.repositories.useMirrorForPlugins()
+    // En lugar de usar allprojects, manipulamos directamente los repositorios de settings
     dependencyResolutionManagement.repositories.useMirrorForDependencies()
-}
-
-allprojects {
-    buildscript.repositories.useMirrorForDependencies()
-    afterEvaluate { repositories.useMirrorForDependencies() }
 }
