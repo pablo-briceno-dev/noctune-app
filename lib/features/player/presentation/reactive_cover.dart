@@ -29,16 +29,17 @@ class _Live {
 ///    (con halo) y la carátula da un latido.
 /// Si el visualizador no entrega datos, hace ese mismo latido a un ritmo fijo.
 class ReactiveCover extends ConsumerStatefulWidget {
-  const ReactiveCover({super.key, required this.radius, required this.child});
   final double radius;
   final Widget child;
+
+  const ReactiveCover({super.key, required this.radius, required this.child});
 
   @override
   ConsumerState<ReactiveCover> createState() => _ReactiveCoverState();
 }
 
 class _ReactiveCoverState extends ConsumerState<ReactiveCover>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final _live = _Live();
   final _tick = ValueNotifier<int>(0);
   late final Ticker _ticker;
@@ -59,12 +60,15 @@ class _ReactiveCoverState extends ConsumerState<ReactiveCover>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _ticker = createTicker(_onTick)..start();
     WidgetsBinding.instance.addPostFrameCallback((_) => _startVisualizer());
   }
 
   Future<void> _startVisualizer() async {
-    if (!mounted || !ref.read(visualizerEnabledProvider)) return;
+    if (!mounted || _sub != null || !ref.read(visualizerEnabledProvider)) {
+      return;
+    }
     final player = ref.read(playerServiceProvider).player;
     int? session = player.androidAudioSessionId;
     session ??= await player.androidAudioSessionIdStream
@@ -196,8 +200,25 @@ class _ReactiveCoverState extends ConsumerState<ReactiveCover>
     _wasActive = active;
   }
 
+  /// Con la pantalla apagada o la app en segundo plano no hay nada que dibujar:
+  /// se detiene la captura de audio (ahorra batería) y se retoma al volver.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _startVisualizer();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _sub?.cancel();
+      _sub = null;
+      _loggedFirst = false;
+      VisualizerService.stop();
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sub?.cancel();
     VisualizerService.stop();
     _ticker.dispose();

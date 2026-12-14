@@ -488,4 +488,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shuffleAll => 'Mezclar';
+
+  @override
+  String get speedTitle => 'Velocidad de reproducción';
+
+  @override
+  String get speedReset => 'Volver a velocidad normal';
+
+  @override
+  String get sleepTimerTitle => 'Temporizador de apagado';
+
+  @override
+  String get sleepTimerShort => 'Temporizador';
+
+  @override
+  String sleepMinutes(int minutes) {
+    return '$minutes minutos';
+  }
+
+  @override
+  String get sleepEndOfTrack => 'Al terminar la canción';
+
+  @override
+  String get sleepEndOfTrackShort => 'Fin de canción';
+
+  @override
+  String sleepRemaining(String time) {
+    return 'Se detendrá en $time';
+  }
+
+  @override
+  String get sleepEndOfTrackActive => 'Se detendrá al terminar la canción';
+
+  @override
+  String get sleepCancel => 'Cancelar';
 }

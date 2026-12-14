@@ -979,6 +979,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mezclar'**
   String get shuffleAll;
+
+  /// No description provided for @speedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Velocidad de reproducción'**
+  String get speedTitle;
+
+  /// No description provided for @speedReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a velocidad normal'**
+  String get speedReset;
+
+  /// No description provided for @sleepTimerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Temporizador de apagado'**
+  String get sleepTimerTitle;
+
+  /// No description provided for @sleepTimerShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Temporizador'**
+  String get sleepTimerShort;
+
+  /// No description provided for @sleepMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{minutes} minutos'**
+  String sleepMinutes(int minutes);
+
+  /// No description provided for @sleepEndOfTrack.
+  ///
+  /// In es, this message translates to:
+  /// **'Al terminar la canción'**
+  String get sleepEndOfTrack;
+
+  /// No description provided for @sleepEndOfTrackShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin de canción'**
+  String get sleepEndOfTrackShort;
+
+  /// No description provided for @sleepRemaining.
+  ///
+  /// In es, this message translates to:
+  /// **'Se detendrá en {time}'**
+  String sleepRemaining(String time);
+
+  /// No description provided for @sleepEndOfTrackActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Se detendrá al terminar la canción'**
+  String get sleepEndOfTrackActive;
+
+  /// No description provided for @sleepCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get sleepCancel;
 }
 
 class _AppLocalizationsDelegate

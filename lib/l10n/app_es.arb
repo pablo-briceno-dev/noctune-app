@@ -184,5 +184,29 @@
   "sortShortest": "Más cortas",
   "sortLongest": "Más largas",
   "playLabel": "Reproducir",
-  "shuffleAll": "Mezclar"
+  "shuffleAll": "Mezclar",
+  "speedTitle": "Velocidad de reproducción",
+  "speedReset": "Volver a velocidad normal",
+  "sleepTimerTitle": "Temporizador de apagado",
+  "sleepTimerShort": "Temporizador",
+  "sleepMinutes": "{minutes} minutos",
+  "sleepEndOfTrack": "Al terminar la canción",
+  "sleepEndOfTrackShort": "Fin de canción",
+  "sleepRemaining": "Se detendrá en {time}",
+  "sleepEndOfTrackActive": "Se detendrá al terminar la canción",
+  "sleepCancel": "Cancelar",
+  "@sleepMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sleepRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -184,5 +184,29 @@
   "sortShortest": "Shortest",
   "sortLongest": "Longest",
   "playLabel": "Play",
-  "shuffleAll": "Shuffle"
+  "shuffleAll": "Shuffle",
+  "speedTitle": "Playback speed",
+  "speedReset": "Back to normal speed",
+  "sleepTimerTitle": "Sleep timer",
+  "sleepTimerShort": "Sleep timer",
+  "sleepMinutes": "{minutes} minutes",
+  "sleepEndOfTrack": "When the song ends",
+  "sleepEndOfTrackShort": "End of song",
+  "sleepRemaining": "Will stop in {time}",
+  "sleepEndOfTrackActive": "Will stop when the song ends",
+  "sleepCancel": "Cancel",
+  "@sleepMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sleepRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

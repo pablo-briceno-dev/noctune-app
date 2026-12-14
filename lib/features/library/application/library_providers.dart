@@ -5,13 +5,14 @@ import 'package:noctune/core/database/app_database.dart';
 import 'package:noctune/core/database/daos/songs_dao.dart';
 import 'package:noctune/core/database/database_providers.dart';
 import 'package:noctune/core/theme/theme_providers.dart';
+import 'package:noctune/core/utils/stream_utils.dart';
 import 'package:noctune/features/library/data/file_system_scanner.dart';
 import 'package:noctune/features/library/data/media_permission.dart';
 import 'package:noctune/features/library/data/scan_roots.dart';
 import 'package:noctune/features/library/domain/library_scanner.dart';
 import 'package:path/path.dart' as p;
 
-// ---------- carpetas de música ----------
+// ---------- carpetas de música (cuando NO se escanea todo el dispositivo) ----------
 List<String> defaultMusicFolders() {
   if (Platform.isAndroid) {
     return ['/storage/emulated/0/Music', '/storage/emulated/0/Download'];
@@ -49,7 +50,7 @@ final musicFoldersProvider =
 // ---------- ajustes de escaneo ----------
 class ScanSettings {
   final bool scanAll;
-  final int minDurationSec;
+  final int minDurationSec; // 0 = sin límite
   final bool ignoreAppFolders;
 
   const ScanSettings({
@@ -84,7 +85,7 @@ class ScanSettingsNotifier extends Notifier<ScanSettings> {
     );
   }
 
-  /// GUarda y vuelve a escanear: la biblioteca refleja el cambio enseguida
+  /// Guarda y vuelve a escanear: la biblioteca refleja el cambio enseguida.
   void _apply(ScanSettings s) {
     state = s;
     final prefs = ref.read(sharedPrefsProvider);
@@ -121,6 +122,7 @@ enum ScanError { permission, failed }
 /// completo una sola vez.
 const kScanVersion = 2;
 const _kScanVersion = 'scan_version';
+const _kLastScan = 'last_scan_ms';
 
 class ScanState {
   final bool scanning;
@@ -159,6 +161,16 @@ class ScanController extends Notifier<ScanState> {
     } while (_again);
   }
 
+  /// Al abrir la app: solo escanea si pasaron varias horas o la biblioteca
+  /// está vacía. Recorrer todo el dispositivo en cada inicio gasta batería.
+  Future<void> scanIfStale({Duration maxAge = const Duration(hours: 6)}) async {
+    final prefs = ref.read(sharedPrefsProvider);
+    final age =
+        DateTime.now().millisecondsSinceEpoch - (prefs.getInt(_kLastScan) ?? 0);
+    final empty = await ref.read(songsDaoProvider).count() == 0;
+    if (empty || age > maxAge.inMilliseconds) await scan();
+  }
+
   Future<void> _scanOnce({required bool full}) async {
     state = const ScanState(scanning: true, walking: true);
     try {
@@ -192,6 +204,7 @@ class ScanController extends Notifier<ScanState> {
         );
       }
       await prefs.setInt(_kScanVersion, kScanVersion);
+      await prefs.setInt(_kLastScan, DateTime.now().millisecondsSinceEpoch);
       state = const ScanState();
     } catch (_) {
       state = const ScanState(error: ScanError.failed);
@@ -204,27 +217,34 @@ final scanControllerProvider = NotifierProvider<ScanController, ScanState>(
 );
 
 // ---------- datos para la UI ----------
+// Mientras el escáner guarda lotes, las listas se actualizan como máximo
+// cada medio segundo en vez de recalcularse en cada lote.
+const _listThrottle = Duration(milliseconds: 500);
+
 final songsProvider = StreamProvider<List<Song>>(
-  (ref) => ref.watch(songsDaoProvider).watchAll(),
+  (ref) =>
+      throttleLatest(ref.watch(songsDaoProvider).watchAll(), _listThrottle),
 );
 final albumsProvider = StreamProvider<List<AlbumRow>>(
-  (ref) => ref.watch(songsDaoProvider).watchAlbums(),
+  (ref) =>
+      throttleLatest(ref.watch(songsDaoProvider).watchAlbums(), _listThrottle),
 );
 final artistsProvider = StreamProvider<List<ArtistRow>>(
-  (ref) => ref.watch(songsDaoProvider).watchArtists(),
+  (ref) =>
+      throttleLatest(ref.watch(songsDaoProvider).watchArtists(), _listThrottle),
 );
 final foldersProvider = StreamProvider<List<FolderRow>>(
-  (ref) => ref.watch(songsDaoProvider).watchFolders(),
+  (ref) =>
+      throttleLatest(ref.watch(songsDaoProvider).watchFolders(), _listThrottle),
 );
 
 enum SongListKind { album, artist, folder, favorites, history }
 
 class SongListArgs {
+  const SongListArgs(this.kind, this.key, this.title);
   final SongListKind kind;
   final String? key; // null = álbum/artista desconocido
   final String title;
-
-  const SongListArgs(this.kind, this.key, this.title);
 
   @override
   bool operator ==(Object other) =>

@@ -7,7 +7,7 @@ import 'package:noctune/core/database/tables/songs_table.dart';
 part 'songs_dao.g.dart';
 
 class AlbumRow {
-  final String? title;
+  final String? title; // null = álbum desconocido
   final String? artist;
   final int songCount;
   final int? year;
@@ -56,7 +56,7 @@ class SkipFingerprint {
 }
 
 class ArtistRow {
-  final String? name;
+  final String? name; // null = artista desconocido
   final int songCount;
   final int albumCount;
 
@@ -160,7 +160,11 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
   /// Inserta o actualiza por ruta (única). Es la operación del escáner.
   Future<void> upsertAll(List<SongsTableCompanion> rows) => batch((b) {
     for (final r in rows) {
-      b.insert(songsTable, r, onConflict: DoUpdate((_) => r, target: [songsTable.path]));
+      b.insert(
+        songsTable,
+        r,
+        onConflict: DoUpdate((_) => r, target: [songsTable.path]),
+      );
     }
   });
 
@@ -208,6 +212,12 @@ class SongsDao extends DatabaseAccessor<AppDatabase> with _$SongsDaoMixin {
           ),
       ],
     );
+  }
+
+  Future<int> count() async {
+    final c = songsTable.id.count();
+    final row = await (selectOnly(songsTable)..addColumns([c])).getSingle();
+    return row.read(c) ?? 0;
   }
 
   // Archivos bajo la duración mínima

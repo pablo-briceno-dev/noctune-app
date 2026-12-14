@@ -38,12 +38,12 @@ class AppTheme {
 
     final scheme = ColorScheme.fromSeed(seedColor: accent, brightness: b)
         .copyWith(
-      primary: primary,
-      onPrimary: onPrimary,
-      surface: surface,
-      onSurface: text,
-      onSurfaceVariant: muted,
-    );
+          primary: primary,
+          onPrimary: onPrimary,
+          surface: surface,
+          onSurface: text,
+          onSurfaceVariant: muted,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -80,8 +80,10 @@ class AppTheme {
         side: BorderSide(color: muted.withValues(alpha: 0.3)),
         selectedColor: primary,
         labelStyle: TextStyle(fontWeight: FontWeight.w600, color: text),
-        secondaryLabelStyle:
-            TextStyle(fontWeight: FontWeight.w600, color: onPrimary),
+        secondaryLabelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: onPrimary,
+        ),
         checkmarkColor: onPrimary,
       ),
     );

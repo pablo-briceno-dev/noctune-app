@@ -52,7 +52,7 @@ class PlaybackPersistence {
       ..add(_p.shuffleModeEnabledStream.listen((_) => _saveState()))
       ..add(_p.loopModeStream.listen((_) => _saveState()))
       ..add(_p.positionStream.listen(_onPosition));
-    _periodic = Timer.periodic(const Duration(seconds: 5), (_) {
+    _periodic = Timer.periodic(const Duration(seconds: 10), (_) {
       if (_p.playing) _saveState();
     });
   }
