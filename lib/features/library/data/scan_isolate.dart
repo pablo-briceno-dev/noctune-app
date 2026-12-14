@@ -145,14 +145,16 @@ Future<List<FoundFile>> _walk(
       } catch (_) {
         continue;
       }
-      if (noMedia)
+      if (noMedia) {
         continue; // Android: .nomedia ignora la carpeta y sus subcarpetas
+      }
 
       for (final f in files) {
         final name = p.basename(f.path);
         if (name.startsWith('.')) continue;
-        if (!audioExtensions.contains(p.extension(name).toLowerCase()))
+        if (!audioExtensions.contains(p.extension(name).toLowerCase())) {
           continue;
+        }
         try {
           final st = f.statSync();
           found[f.path] = FoundFile(

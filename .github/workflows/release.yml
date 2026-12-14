@@ -107,6 +107,7 @@ jobs:
 
   release:
     needs: [android, windows, linux]
+    if: ${{ always() && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
