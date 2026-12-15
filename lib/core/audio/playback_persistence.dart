@@ -129,6 +129,9 @@ class PlaybackPersistence {
     _debounce?.cancel();
     _periodic?.cancel();
   }
+
+  /// Guarda cola y posición ya mismo (al pasar la app a segundo plano).
+  Future<void> saveNow() => _saveState();
 }
 
 final playbackPersistenceProvider = Provider<PlaybackPersistence>((ref) {

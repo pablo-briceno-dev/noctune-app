@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:noctune/core/audio/keep_playing.dart';
 import 'package:noctune/core/audio/visualizer_provider.dart';
 import 'package:noctune/core/l10n/l10n_x.dart';
 import 'package:noctune/core/l10n/locale_provider.dart';
@@ -186,6 +187,13 @@ class SettingsPage extends ConsumerWidget {
                       );
                     }
                   },
+                ),
+                SettingsSwitchTile(
+                  icon: Icons.power_settings_new,
+                  title: l.keepPlayingTitle,
+                  subtitle: l.keepPlayingSubtitle,
+                  value: ref.watch(keepPlayingOnCloseProvider),
+                  onChanged: ref.read(keepPlayingOnCloseProvider.notifier).set,
                 ),
               ],
             ),

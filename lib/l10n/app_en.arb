@@ -208,5 +208,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "keepPlayingTitle": "Keep playing after closing the app", 
+  "keepPlayingSubtitle": "Off: when you swipe Noctune out of recent apps, the music stops and the app closes completely"
 }

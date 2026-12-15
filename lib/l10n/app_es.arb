@@ -208,5 +208,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "keepPlayingTitle": "Seguir sonando al cerrar la app", 
+  "keepPlayingSubtitle": "Desactivado: al deslizar Noctune fuera de las apps recientes, la música se detiene y la app se cierra por completo"
 }

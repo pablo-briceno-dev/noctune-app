@@ -517,4 +517,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sleepCancel => 'Cancel';
+
+  @override
+  String get keepPlayingTitle => 'Keep playing after closing the app';
+
+  @override
+  String get keepPlayingSubtitle =>
+      'Off: when you swipe Noctune out of recent apps, the music stops and the app closes completely';
 }

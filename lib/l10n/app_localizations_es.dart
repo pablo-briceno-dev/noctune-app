@@ -522,4 +522,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sleepCancel => 'Cancelar';
+
+  @override
+  String get keepPlayingTitle => 'Seguir sonando al cerrar la app';
+
+  @override
+  String get keepPlayingSubtitle =>
+      'Desactivado: al deslizar Noctune fuera de las apps recientes, la música se detiene y la app se cierra por completo';
 }

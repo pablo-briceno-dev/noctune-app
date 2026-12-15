@@ -1,5 +1,7 @@
 package com.pablobricenodev.noctune
 
+import android.content.Intent
+import android.os.Bundle
 import android.media.audiofx.Visualizer
 import android.os.Handler
 import android.util.Log
@@ -16,6 +18,7 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
         val messenger = flutterEngine.dartExecutor.binaryMessenger
 
         MethodChannel(messenger, "dev.pablobriceno.noctune/visualizer")
@@ -93,5 +96,10 @@ class MainActivity : AudioServiceActivity() {
     override fun onDestroy() {
         stopVisualizer()
         super.onDestroy()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        startService(Intent(this, TaskRemovedService::class.java))
     }
 }

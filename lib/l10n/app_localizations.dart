@@ -1039,6 +1039,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cancelar'**
   String get sleepCancel;
+
+  /// No description provided for @keepPlayingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir sonando al cerrar la app'**
+  String get keepPlayingTitle;
+
+  /// No description provided for @keepPlayingSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivado: al deslizar Noctune fuera de las apps recientes, la música se detiene y la app se cierra por completo'**
+  String get keepPlayingSubtitle;
 }
 
 class _AppLocalizationsDelegate
